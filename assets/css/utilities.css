@@ -1,0 +1,48 @@
+.stack > * + * {
+  margin-top: 1rem;
+}
+
+.center {
+  text-align: center;
+}
+
+.surface-soft {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.eyebrow-light {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.text-light,
+.text-light p,
+.text-light li {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.section-divider {
+  width: 4rem;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-teal-600), var(--color-gold-500));
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.max-copy {
+  max-width: 65ch;
+}

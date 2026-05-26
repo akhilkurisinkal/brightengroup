@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-labelledby="title desc">
+  <title id="title">Brighten Group mark</title>
+  <desc id="desc">Abstract heart and leaves in teal and warm coral.</desc>
+  <defs>
+    <linearGradient id="teal" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#39b8c9"/>
+      <stop offset="100%" stop-color="#11717d"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2b45d"/>
+      <stop offset="100%" stop-color="#ec8d68"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="220" rx="56" fill="#f7fbfb"/>
+  <path d="M112 40c-18 0-33 13-38 28-6-18-23-31-43-31-25 0-45 20-45 45 0 18 10 33 25 41l62 35a18 18 0 0 0 18 0l57-32c18-10 29-27 29-46 0-22-18-40-40-40-13 0-25 6-32 16-4-9-13-16-24-16Z" fill="url(#teal)" opacity=".95" transform="translate(28 22) scale(.74)"/>
+  <path d="M141 60c18 0 33 14 33 32 0 11-5 21-13 27l-41 24c-5 3-12 3-17 0l-18-10c27-12 46-38 46-69 0-1 0-3-1-4 3 0 7 0 11 0Z" fill="url(#warm)" opacity=".95" transform="translate(10 22) scale(.86)"/>
+  <circle cx="111" cy="104" r="13" fill="#ffffff" opacity=".9"/>
+</svg>

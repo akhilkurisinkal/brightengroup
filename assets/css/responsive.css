@@ -1,0 +1,93 @@
+@media (min-width: 700px) {
+  .button-row,
+  .hero-badges,
+  .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards-grid,
+  .metrics-grid,
+  .product-grid,
+  .shop-grid,
+  .stories-grid,
+  .grid-2,
+  .grid-3,
+  .gallery-grid,
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (min-width: 960px) {
+  .nav-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1.25rem;
+  }
+
+  .desktop-nav {
+    display: block;
+  }
+
+  .desktop-nav .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 1.2rem;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .hero-grid,
+  .cta-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  }
+
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+  }
+
+  .home-hero {
+    background:
+      linear-gradient(90deg, rgba(11, 45, 70, 0.78) 0%, rgba(11, 45, 70, 0.6) 34%, rgba(11, 45, 70, 0.18) 68%, rgba(11, 45, 70, 0.06) 100%),
+      url("../images/hero/hospital-delivery-hero.png") center top / cover no-repeat;
+  }
+
+  .page-grid {
+    grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .sticky-nav {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .cards-grid,
+  .metrics-grid,
+  .product-grid,
+  .stories-grid,
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 699px) {
+  .hero-panel {
+    margin-top: 0;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

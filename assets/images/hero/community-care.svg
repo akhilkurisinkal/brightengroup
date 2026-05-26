@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" role="img" aria-labelledby="title desc">
+  <title id="title">Community support illustration</title>
+  <desc id="desc">Abstract warm illustration representing hospital support, gifts, and volunteers.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#e6f7f8"/>
+      <stop offset="100%" stop-color="#fff7ee"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#39b8c9"/>
+      <stop offset="100%" stop-color="#11717d"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2b45d"/>
+      <stop offset="100%" stop-color="#ec8d68"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="760" rx="48" fill="url(#bg)"/>
+  <circle cx="150" cy="160" r="70" fill="#ffffff" opacity=".6"/>
+  <circle cx="785" cy="128" r="52" fill="#ffffff" opacity=".6"/>
+  <path d="M96 570c73-145 176-217 310-217s238 72 310 217" fill="#d9f1f2"/>
+  <rect x="307" y="168" width="346" height="302" rx="38" fill="#ffffff"/>
+  <rect x="338" y="209" width="285" height="220" rx="24" fill="#f7fbfb" stroke="#d5e3e5" stroke-width="5"/>
+  <path d="M418 290h126v83H418z" fill="url(#teal)" rx="16"/>
+  <path d="M483 253c27-44 76-51 101-21 17 21 18 53-3 76-19 20-44 34-82 57-38-23-63-37-82-57-21-23-20-55-3-76 25-30 74-23 101 21Z" fill="url(#warm)"/>
+  <path d="M289 531c0-55 45-100 100-100h182c55 0 100 45 100 100v44H289Z" fill="#ffffff"/>
+  <circle cx="392" cy="500" r="35" fill="#39b8c9"/>
+  <circle cx="568" cy="500" r="35" fill="#ec8d68"/>
+  <rect x="130" y="451" width="122" height="122" rx="28" fill="#0f5d66"/>
+  <path d="M164 516h54" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M191 489v54" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <rect x="706" y="422" width="120" height="150" rx="28" fill="#ffffff"/>
+  <path d="M738 464h58l-10 70h-38Z" fill="url(#warm)"/>
+  <path d="M744 465c0-13 10-24 23-24s23 11 23 24" fill="none" stroke="#11717d" stroke-width="8" stroke-linecap="round"/>
+</svg>
