@@ -3,37 +3,653 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Stories &amp; Updates | Brighten Group</title>
-    <meta name="description" content="Read patient stories, volunteer spotlights, community news, events, campaigns, seasonal giving updates, shop news, and media coverage from Brighten Group.">
+    <title>Stories | Brighten Group – Patient Stories, Volunteer Spotlights &amp; Community News</title>
+    <meta name="description" content="Read patient stories, volunteer spotlights, and community campaign updates from Brighten Group at Saint John Regional Hospital.">
+    <meta name="keywords" content="hospital patient stories Saint John, hospital volunteer stories, Brighten Group community news, hospital charity campaigns">
+    <meta name="theme-color" content="#147cb4">
+    <link rel="icon" href="../assets/images/logo/brighten-logo.webp" type="image/webp">
     <link rel="stylesheet" href="../assets/css/variables.css">
     <link rel="stylesheet" href="../assets/css/layout.css">
     <link rel="stylesheet" href="../assets/css/components.css">
     <link rel="stylesheet" href="../assets/css/utilities.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
     <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+      /* ── Page Hero ── */
+      .page-hero-stories {
+        background:
+          linear-gradient(135deg, rgba(14, 95, 146, 0.88) 0%, rgba(30, 159, 214, 0.65) 100%),
+          linear-gradient(180deg, var(--color-teal-100) 0%, var(--color-sand-100) 100%);
+        padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+      }
+      .page-hero-stories .hero-copy h1 { color: var(--color-white); text-shadow: 0 2px 18px rgba(10, 36, 54, 0.28); }
+      .page-hero-stories .hero-copy p { color: rgba(255,255,255,0.9); font-size: clamp(1rem, 2vw, 1.2rem); }
+
+      /* ── Filter tabs ── */
+      .story-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+      .filter-btn {
+        padding: 0.55rem 1.1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(208, 231, 244, 0.9);
+        background: rgba(255, 255, 255, 0.9);
+        font-weight: 800;
+        font-size: 0.88rem;
+        color: var(--color-ink-700);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .filter-btn:hover, .filter-btn.is-active {
+        background: linear-gradient(135deg, var(--color-teal-800), var(--color-teal-900));
+        color: var(--color-white);
+        border-color: transparent;
+      }
+
+      /* ── Story article cards (full-page) ── */
+      .stories-feed {
+        display: grid;
+        gap: var(--space-5);
+      }
+      .story-article {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-lg);
+        padding: clamp(1.75rem, 4vw, 2.5rem);
+        box-shadow: var(--shadow-card);
+        display: grid;
+        gap: 1.25rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .story-article::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: var(--story-accent, linear-gradient(90deg, var(--color-teal-700), var(--color-teal-900)));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .story-article:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 44px rgba(14, 55, 90, 0.1);
+        border-color: rgba(30, 159, 214, 0.35);
+      }
+      .story-article:hover::before { opacity: 1; }
+      .story-article-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .story-article h3 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.2rem, 3vw, 1.6rem);
+        font-weight: 800;
+        color: var(--color-ink-900);
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+      .story-article p {
+        margin: 0;
+        font-size: 0.97rem;
+        line-height: 1.65;
+        color: var(--color-ink-700);
+      }
+      .story-date {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--color-ink-500);
+      }
+      .story-article-quote {
+        background: rgba(14, 95, 146, 0.04);
+        border-left: 3px solid var(--color-teal-700);
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        padding: 1rem 1.25rem;
+        font-style: italic;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--color-ink-900);
+        font-weight: 500;
+        margin: 0;
+      }
+      .story-article-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-top: 1rem;
+        border-top: 1px dashed rgba(208, 231, 244, 0.8);
+      }
+      .story-author-row {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .story-avatar-sm {
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--color-teal-700), var(--color-teal-900));
+        color: var(--color-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 0.82rem;
+        flex-shrink: 0;
+      }
+      .story-author-info { display: grid; gap: 0.1rem; }
+      .story-author-name { font-weight: 800; font-size: 0.92rem; color: var(--color-ink-900); }
+      .story-author-title { font-size: 0.78rem; color: var(--color-ink-500); font-weight: 600; }
+
+      /* ── Campaign cards ── */
+      .campaigns-grid {
+        display: grid;
+        gap: var(--space-4);
+      }
+      .campaign-card {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-lg);
+        padding: 1.75rem;
+        box-shadow: var(--shadow-card);
+        display: grid;
+        gap: 1rem;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+      }
+      .campaign-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(30, 159, 214, 0.4);
+      }
+      .campaign-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .campaign-card h3 {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--color-ink-900);
+        letter-spacing: -0.01em;
+      }
+      .campaign-card p {
+        margin: 0;
+        font-size: 0.93rem;
+        line-height: 1.6;
+        color: var(--color-ink-700);
+      }
+      .campaign-status {
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .status-active {
+        background: rgba(47, 124, 88, 0.08);
+        color: var(--color-success);
+      }
+      .status-completed {
+        background: rgba(14, 95, 146, 0.07);
+        color: var(--color-teal-900);
+      }
+      .status-upcoming {
+        background: rgba(255, 208, 20, 0.1);
+        color: #b78702;
+      }
+
+      /* ── Progress bar ── */
+      .campaign-progress {
+        display: grid;
+        gap: 0.4rem;
+      }
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--color-ink-700);
+      }
+      .progress-bar {
+        height: 0.5rem;
+        background: rgba(208, 231, 244, 0.6);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--color-teal-700), var(--color-teal-900));
+        transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      /* ── Newsletter ── */
+      .newsletter-strip {
+        background: linear-gradient(135deg, var(--color-teal-900), var(--color-teal-800));
+        border-radius: var(--radius-xl);
+        padding: clamp(2rem, 5vw, 3rem);
+        text-align: center;
+        color: var(--color-white);
+        box-shadow: var(--shadow-soft);
+      }
+      .newsletter-strip h2 {
+        margin: 0 0 0.75rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 4vw, 2.1rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .newsletter-strip p {
+        margin: 0 auto 1.75rem;
+        color: rgba(255,255,255,0.88);
+        max-width: 44ch;
+        line-height: 1.6;
+      }
+
+      @media (min-width: 640px) {
+        .campaigns-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (min-width: 960px) {
+        .campaigns-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
+
     <header class="site-header" data-header>
-      <div class="announcement-bar"><div class="announcement-inner"><strong>Storytelling that drives action.</strong><span>This section is structured to support future article growth while already feeling dynamic as a static experience.</span></div></div>
-      <div class="nav-inner"><a class="brand" href="../index.html"><img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo"><span class="brand-text"><strong>Brighten Group</strong><small>Stories &amp; Updates</small></span></a><nav class="desktop-nav" aria-label="Primary"><ul class="nav-list"><li><a class="nav-link" href="../shop/index.html">Shop</a></li><li><a class="nav-link" href="../programs/index.html">Programs</a></li><li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li><li><a class="nav-link" href="../about/index.html">About</a></li><li><a class="nav-link" href="../stories/index.html">Stories</a></li><li><a class="nav-link" href="../support-us/index.html">Support</a></li><li><a class="nav-link" href="../contact/index.html">Contact</a></li></ul></nav><div class="nav-actions"><a class="button-secondary" href="../support-us/index.html#fundraising-campaigns">Current campaigns</a><button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle><span aria-hidden="true"></span></button></div></div>
-      <div class="site-shell mobile-panel" id="mobile-menu" data-mobile-panel><nav aria-label="Mobile"><ul class="nav-list"><li><a class="nav-link" href="../shop/index.html">Shop</a></li><li><a class="nav-link" href="../programs/index.html">Programs</a></li><li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li><li><a class="nav-link" href="../about/index.html">About</a></li><li><a class="nav-link" href="../stories/index.html">Stories</a></li><li><a class="nav-link" href="../support-us/index.html">Support</a></li><li><a class="nav-link" href="../contact/index.html">Contact</a></li></ul></nav></div>
+      <div class="announcement-bar">
+        <div class="announcement-inner">
+          <strong>Hospital delivery for Saint John Regional Hospital patients.</strong>
+        </div>
+      </div>
+      <div class="nav-inner">
+        <a class="brand" href="../index.html" aria-label="Brighten Group home">
+          <img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo">
+          <span class="brand-text">
+            <strong>Brighten Group</strong>
+            <small>Hospital support in Saint John</small>
+          </span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../shop/index.html">Shop</a></li>
+            <li><a class="nav-link" href="../programs/index.html">Programs</a></li>
+            <li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li>
+            <li><a class="nav-link" href="../about/index.html">About</a></li>
+            <li><a class="nav-link" href="../stories/index.html" aria-current="page">Stories</a></li>
+            <li><a class="nav-link" href="../contact/index.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a class="button" href="../shop/index.html#all-gifts">Shop gifts</a>
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-panel" id="mobile-menu" data-mobile-panel>
+        <nav aria-label="Mobile">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../shop/index.html">Shop gifts and delivery</a></li>
+            <li><a class="nav-link" href="../programs/index.html">Programs and applications</a></li>
+            <li><a class="nav-link" href="../volunteer/index.html">Volunteer opportunities</a></li>
+            <li><a class="nav-link" href="../about/index.html">About Brighten Group</a></li>
+            <li><a class="nav-link" href="../stories/index.html">Stories and updates</a></li>
+            <li><a class="nav-link" href="../contact/index.html">Contact and FAQs</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
+
     <main id="main">
-      <section class="page-hero"><div class="section-grid"><span class="eyebrow">Stories &amp; Updates</span><h1>Stories that inform, reassure, and invite the community to take part.</h1><p class="max-copy">This hub supports patient stories, volunteer spotlights, community news, events, seasonal giving, fundraising campaigns, shop updates, and media coverage within one scalable system.</p></div></section>
-      <section class="section section-alt"><div class="page-grid"><aside class="sidebar"><div class="sidebar-card sticky-nav"><h2>Content streams</h2><ul class="subnav-list"><li><a href="#patient-stories">Patient Stories</a></li><li><a href="#volunteer-spotlights">Volunteer Spotlights</a></li><li><a href="#community-news">Community News</a></li><li><a href="#events">Events</a></li><li><a href="#campaigns">Campaigns</a></li><li><a href="#seasonal-giving">Seasonal Giving</a></li><li><a href="#shop-updates">Shop Updates</a></li><li><a href="#media-press">Media &amp; Press</a></li></ul></div></aside><div class="stack">
-        <section id="patient-stories" class="section-anchor" data-reveal><div class="highlight-panel"><span class="eyebrow">Patient Stories</span><h2>Personal stories that make the mission tangible.</h2><p>Patient stories are framed with care, dignity, and emotional clarity, helping visitors understand why support matters.</p></div></section>
-        <section id="volunteer-spotlights" class="section-anchor" data-reveal><div class="testimonial"><span class="tag">Volunteer spotlight</span><h2>Volunteers are shown as neighbors, not generic profiles.</h2><p>This content style makes it easier for new people to imagine themselves participating.</p></div></section>
-        <section id="community-news" class="section-anchor" data-reveal><div class="grid-3"><article class="card"><div class="card-body"><h2>Community News</h2><p>Updates on local support, partnerships, campaigns, and milestones.</p></div></article><article class="card"><div class="card-body"><h2>Events</h2><p>Event recaps, upcoming dates, and volunteer invitations.</p></div></article><article class="card"><div class="card-body"><h2>Shop Updates</h2><p>New arrivals, seasonal promotions, and hospital delivery reminders.</p></div></article></div></section>
-        <section id="events" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>Events</h2><p>Supports future event landing pages and community turnout campaigns.</p></div></div></section>
-        <section id="campaigns" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>Campaigns</h2><p>Conversion-focused storytelling that ties gifts and donations to specific support outcomes.</p></div></div></section>
-        <section id="seasonal-giving" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>Seasonal Giving</h2><p>A natural home for holidays, annual drives, and timely support opportunities.</p></div></div></section>
-        <section id="shop-updates" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>Shop Updates</h2><p>Keep the ecommerce side of the nonprofit feeling alive, current, and community-aware.</p></div></div></section>
-        <section id="media-press" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>Media &amp; Press</h2><p>A press-ready archive section for coverage, announcements, and public-facing resources.</p></div></div></section>
-      </div></div></section>
+
+      <!-- Page Hero -->
+      <section class="page-hero-stories">
+        <div class="hero-grid">
+          <div class="hero-copy stack" data-reveal>
+            <span class="eyebrow" style="color: rgba(255,255,255,0.75);">Stories &amp; Updates</span>
+            <h1>What support feels like in real life.</h1>
+            <p>Hear from patients, volunteers, and community members about how everyday acts of care change hospital experiences for the better.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Patient Stories -->
+      <section class="section" id="patient-stories">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Patient Stories</span>
+            <h2>Voices from those we've supported.</h2>
+            <p>These are real stories shared by patients and their families about the difference Brighten Group programs have made during their hospital stay.</p>
+          </div>
+
+          <div class="stories-feed">
+
+            <article class="story-article" data-reveal style="--story-accent: linear-gradient(90deg, #0e5f92, #1e9fd6);">
+              <div class="story-article-meta">
+                <span class="story-tag tag-patient">Patient Story</span>
+                <span class="story-date">Oncology Ward</span>
+              </div>
+              <h3>A gift that showed someone cared from afar.</h3>
+              <p>When Sarah was admitted for her third chemotherapy cycle, her family — living three provinces away — couldn't be there in person. A comfort basket delivered by Brighten Group's shop arrived at her room with a handwritten card.</p>
+              <blockquote class="story-article-quote">"It wasn't just the items. It was the feeling that someone had found a way to be present even when they couldn't visit. That little basket made the loneliness disappear for a moment."</blockquote>
+              <div class="story-article-footer">
+                <div class="story-author-row">
+                  <div class="story-avatar-sm" style="background: linear-gradient(135deg, #0e5f92, #147cb4);">SL</div>
+                  <div class="story-author-info">
+                    <span class="story-author-name">Sarah L.</span>
+                    <span class="story-author-title">Oncology Patient</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="story-article" data-reveal style="--story-accent: linear-gradient(90deg, #1e9fd6, #35b6e8);">
+              <div class="story-article-meta">
+                <span class="story-tag tag-patient">Patient Story</span>
+                <span class="story-date">Surgical Ward</span>
+              </div>
+              <h3>The taxi voucher that made all the difference.</h3>
+              <p>After a two-week surgical recovery, Robert was ready to be discharged but had no way to get home. Without family in the city and unable to afford a cab, a hospital social worker connected him with Brighten Group's Mobility Support program.</p>
+              <blockquote class="story-article-quote">"I thought I'd be stuck there. The social worker called Brighten Group, and within an hour I had a taxi voucher. It sounds simple, but that program got me home. I won't forget that."</blockquote>
+              <div class="story-article-footer">
+                <div class="story-author-row">
+                  <div class="story-avatar-sm" style="background: linear-gradient(135deg, #1e9fd6, #147cb4);">RK</div>
+                  <div class="story-author-info">
+                    <span class="story-author-name">Robert K.</span>
+                    <span class="story-author-title">Surgical Patient</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="story-article" data-reveal style="--story-accent: linear-gradient(90deg, #afc63f, #e3ea66);">
+              <div class="story-article-meta">
+                <span class="story-tag tag-patient">Family Story</span>
+                <span class="story-date">Dialysis Unit</span>
+              </div>
+              <h3>Hot coffee at 8AM meant the world to us.</h3>
+              <p>Maria's husband attends dialysis three mornings a week. She stays with him each time — long, tiring sessions that begin before the cafeteria opens. The Comfort Cart volunteers began recognizing them by name.</p>
+              <blockquote class="story-article-quote">"They remember how he likes his tea. Every Tuesday and Thursday, they're there with a smile and a warm cup. It became something we actually look forward to in an otherwise hard routine."</blockquote>
+              <div class="story-article-footer">
+                <div class="story-author-row">
+                  <div class="story-avatar-sm" style="background: linear-gradient(135deg, #afc63f, #e3ea66); color: #1f4863;">MC</div>
+                  <div class="story-author-info">
+                    <span class="story-author-name">Maria C.</span>
+                    <span class="story-author-title">Family Member, Dialysis Unit</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Volunteer Spotlights -->
+      <section class="section section-alt" id="volunteer-spotlights">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Volunteer Spotlights</span>
+            <h2>The people behind every act of care.</h2>
+            <p>Our volunteers give their time, creativity, and warmth to make Brighten Group's programs possible every single day.</p>
+          </div>
+
+          <div class="stories-feed">
+
+            <article class="story-article" data-reveal style="--story-accent: linear-gradient(90deg, #1e9fd6, #147cb4);">
+              <div class="story-article-meta">
+                <span class="story-tag tag-volunteer">Volunteer Spotlight</span>
+                <span class="story-date">7 Years of Service</span>
+              </div>
+              <h3>David M. — The Bedside Volunteer Who Stays.</h3>
+              <p>David joined Brighten Group seven years ago as a retired school teacher looking to give back. He now leads the Comfort Cart program and trains new volunteers. His mornings start at the hospital at 7:30AM, three days a week.</p>
+              <blockquote class="story-article-quote">"Volunteering here is about the small gestures that genuinely shift someone's day — a quiet smile, a warm blanket, or just a listening ear. The connections I've made are things I'll carry with me always."</blockquote>
+              <div class="story-article-footer">
+                <div class="story-author-row">
+                  <div class="story-avatar-sm" style="background: linear-gradient(135deg, #1e9fd6, #0e5f92);">DM</div>
+                  <div class="story-author-info">
+                    <span class="story-author-name">David M.</span>
+                    <span class="story-author-title">Comfort Cart Lead Volunteer</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="story-article" data-reveal style="--story-accent: linear-gradient(90deg, #ffd014, #e3ea66);">
+              <div class="story-article-meta">
+                <span class="story-tag tag-volunteer">Volunteer Spotlight</span>
+                <span class="story-date">Knitting Circle</span>
+              </div>
+              <h3>Eleanor's 3,000 hats and counting.</h3>
+              <p>Eleanor has been knitting baby hats for the Brighten Group since 2008. Working from her kitchen table in East Saint John, she produces an average of 15 hats per month — all donated to the Maternity ward.</p>
+              <blockquote class="story-article-quote">"I started because a friend asked me to. Now I can't imagine stopping. Each hat goes to a newborn who might wear it for the first weeks of their life. What a privilege."</blockquote>
+              <div class="story-article-footer">
+                <div class="story-author-row">
+                  <div class="story-avatar-sm" style="background: linear-gradient(135deg, #ffd014, #e3ea66); color: #1f4863;">EW</div>
+                  <div class="story-author-info">
+                    <span class="story-author-name">Eleanor W.</span>
+                    <span class="story-author-title">Knitting Circle Volunteer</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Campaigns -->
+      <section class="section" id="campaigns">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Community Campaigns</span>
+            <h2>Fundraising for the programs that matter.</h2>
+            <p>Each campaign connects directly to a specific program or need at Saint John Regional Hospital. Every contribution is traceable and impactful.</p>
+          </div>
+
+          <div class="campaigns-grid" data-reveal>
+
+            <div class="campaign-card">
+              <div class="campaign-header">
+                <h3>Comfort Cart Spring Refresh</h3>
+                <span class="campaign-status status-active">Active</span>
+              </div>
+              <p>Restocking the Comfort Cart with fresh supplies for the spring season — new beverage varieties, premium snacks, and printed encouragement cards.</p>
+              <div class="campaign-progress">
+                <div class="progress-meta">
+                  <span>$3,240 raised</span>
+                  <span>Goal: $5,000</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 64.8%;"></div>
+                </div>
+              </div>
+              <a class="button-link" href="../contact/index.html" style="font-size: 0.88rem; font-weight: 800; color: var(--color-teal-900);">Get in touch &rarr;</a>
+            </div>
+
+            <div class="campaign-card">
+              <div class="campaign-header">
+                <h3>1,000 Chemo Caps Challenge</h3>
+                <span class="campaign-status status-active">Active</span>
+              </div>
+              <p>Rallying the community to knit 1,000 chemotherapy caps for patients in the Oncology department this year. Patterns available for all skill levels.</p>
+              <div class="campaign-progress">
+                <div class="progress-meta">
+                  <span>712 caps collected</span>
+                  <span>Goal: 1,000</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 71.2%;"></div>
+                </div>
+              </div>
+              <a class="button-link" href="../contact/index.html" style="font-size: 0.88rem; font-weight: 800; color: var(--color-teal-900);">Get involved &rarr;</a>
+            </div>
+
+            <div class="campaign-card">
+              <div class="campaign-header">
+                <h3>Mobility Fund 2025</h3>
+                <span class="campaign-status status-upcoming">Upcoming</span>
+              </div>
+              <p>Our annual appeal to fund bus tokens and taxi vouchers for the coming year — helping patients attend critical medical appointments regardless of their means.</p>
+              <div class="campaign-progress">
+                <div class="progress-meta">
+                  <span>Launching June 2025</span>
+                  <span>Goal: $8,000</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+              <a class="button-link" href="../contact/index.html" style="font-size: 0.88rem; font-weight: 800; color: var(--color-teal-900);">Learn more &rarr;</a>
+            </div>
+
+            <div class="campaign-card">
+              <div class="campaign-header">
+                <h3>Holiday Gift Drive 2024</h3>
+                <span class="campaign-status status-completed">Completed</span>
+              </div>
+              <p>Last December, our community rallied to deliver over 400 comfort gifts to patients spending the holiday season at Saint John Regional Hospital.</p>
+              <div class="campaign-progress">
+                <div class="progress-meta">
+                  <span>$12,400 raised</span>
+                  <span>Goal: $10,000</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+              <span style="font-size: 0.85rem; font-weight: 700; color: var(--color-success);">&#10003; Goal exceeded — thank you!</span>
+            </div>
+
+            <div class="campaign-card">
+              <div class="campaign-header">
+                <h3>Dignity Cupboard Restock</h3>
+                <span class="campaign-status status-completed">Completed</span>
+              </div>
+              <p>A community clothing drive that brought in over 600 donated items for the Dignity Cupboard — providing emergency clothing to patients in need.</p>
+              <div class="campaign-progress">
+                <div class="progress-meta">
+                  <span>640 items collected</span>
+                  <span>Goal: 500</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+              <span style="font-size: 0.85rem; font-weight: 700; color: var(--color-success);">&#10003; Goal exceeded — thank you!</span>
+            </div>
+
+            <div class="campaign-card">
+              <div class="campaign-header">
+                <h3>Active Living Summer Fund</h3>
+                <span class="campaign-status status-upcoming">Upcoming</span>
+              </div>
+              <p>Supporting summer outings and outdoor music sessions for long-term transition patients — bringing fresh air and community connection to those who need it.</p>
+              <div class="campaign-progress">
+                <div class="progress-meta">
+                  <span>Launching July 2025</span>
+                  <span>Goal: $4,000</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+              <a class="button-link" href="../contact/index.html" style="font-size: 0.88rem; font-weight: 800; color: var(--color-teal-900);">Stay informed &rarr;</a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="section section-alt">
+        <div class="section-grid">
+          <div class="newsletter-strip" data-reveal>
+            <span class="eyebrow" style="color: rgba(255,255,255,0.72);">Stay Connected</span>
+            <h2>Follow the impact.</h2>
+            <p>Receive shop updates, volunteer opportunities, community news, and campaign highlights from Brighten Group.</p>
+            <form class="newsletter-inline-form" data-form style="margin: 0 auto;">
+              <div class="field-group">
+                <label for="stories-newsletter-email" class="visually-hidden">Email address</label>
+                <div class="input-with-button">
+                  <input id="stories-newsletter-email" name="email" type="email" placeholder="Your email address" required autocomplete="email">
+                  <button class="button" type="submit">Subscribe</button>
+                </div>
+              </div>
+              <p class="status-message" data-form-status aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
     </main>
-    <footer class="footer"><div class="footer-grid"><div class="stack"><a class="brand" href="../index.html"><img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo"><span class="brand-text"><strong>Brighten Group</strong><small>Saint John, NB</small></span></a><p>A storytelling hub built for growth, trust, and action.</p></div><div><h2>Read</h2><ul class="footer-list"><li><a href="#patient-stories">Patient Stories</a></li><li><a href="#volunteer-spotlights">Volunteer Spotlights</a></li><li><a href="#community-news">Community News</a></li></ul></div><div><h2>Act</h2><ul class="footer-list"><li><a href="../volunteer/index.html#volunteer-opportunities">Volunteer</a></li><li><a href="../support-us/index.html#fundraising-campaigns">Campaigns</a></li><li><a href="../shop/index.html#new-arrivals">Shop Updates</a></li></ul></div><div><h2>Contact</h2><ul class="footer-list"><li><a href="../contact/index.html#contact-information">Contact</a></li><li><a href="../contact/index.html#inquiry-form">Inquiry Form</a></li><li><a href="../contact/index.html#accessibility-information">Accessibility</a></li></ul></div></div></footer>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="stack">
+          <a class="brand" href="../index.html">
+            <img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo">
+            <span class="brand-text">
+              <strong>Brighten Group</strong>
+              <small>Saint John, NB</small>
+            </span>
+          </a>
+          <p>Hospital gifts, patient comfort programs, volunteer opportunities, and community support connected through one mission-led experience.</p>
+          <div class="footer-social" aria-label="Social media">
+            <a href="https://www.facebook.com/BrightenGroup" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/brightengroup/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.linkedin.com/company/brightengroup" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <h2>Shop</h2>
+          <ul class="footer-list">
+            <li><a href="../shop/index.html#all-gifts">All gifts</a></li>
+            <li><a href="../shop/index.html#hospital-delivery">Hospital delivery</a></li>
+            <li><a href="../shop/index.html#best-sellers">Best sellers</a></li>
+            <li><a href="../shop/index.html#faqs-delivery-information">Delivery FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Get Involved</h2>
+          <ul class="footer-list">
+            <li><a href="../programs/index.html#patient-comfort-programs">Programs</a></li>
+            <li><a href="../volunteer/index.html#volunteer-opportunities">Volunteer</a></li>
+            <li><a href="../stories/index.html#campaigns">Campaigns</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul class="footer-list">
+            <li><a href="../contact/index.html#contact-information">Contact information</a></li>
+            <li><a href="../contact/index.html#hospital-delivery-information">Delivery help</a></li>
+            <li><a href="../contact/index.html#faqs">FAQs</a></li>
+            <li><a href="../contact/index.html#accessibility-information">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Brighten Group. Supporting care connected to Saint John Regional Hospital.</span>
+        <span><a href="../about/index.html#community-impact">Community impact</a></span>
+      </div>
+    </footer>
+
     <script src="../assets/js/navigation.js" defer></script>
+    <script src="../assets/js/forms.js" defer></script>
     <script src="../assets/js/main.js" defer></script>
   </body>
 </html>

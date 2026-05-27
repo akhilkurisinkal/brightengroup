@@ -3,238 +3,808 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Shop Hospital Gifts in Saint John | Brighten Group</title>
+    <title>Shop | Brighten Group – Hospital Gifts & Delivery in Saint John</title>
     <meta name="description" content="Browse hospital gifts, comfort baskets, uniforms, seasonal gifts, and delivery information for Saint John Regional Hospital through Brighten Group.">
+    <meta name="keywords" content="hospital gift shop Saint John, buy hospital gifts, comfort baskets Saint John, hospital delivery gifts">
+    <meta name="theme-color" content="#147cb4">
+    <link rel="icon" href="../assets/images/logo/brighten-logo.webp" type="image/webp">
     <link rel="stylesheet" href="../assets/css/variables.css">
     <link rel="stylesheet" href="../assets/css/layout.css">
     <link rel="stylesheet" href="../assets/css/components.css">
     <link rel="stylesheet" href="../assets/css/utilities.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
     <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+      /* ── Slideshow ── */
+      .shop-slideshow {
+        position: relative;
+        overflow: hidden;
+        background: var(--color-sand-100);
+      }
+      .slideshow-container {
+        display: flex;
+        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        height: clamp(560px, 72vh, 760px);
+      }
+      .slide {
+        flex: 0 0 100%;
+        width: 100%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+      }
+      .slide-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .slide-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        color: var(--color-white);
+        max-width: 800px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 2.5rem; /* Prevents button overlap with indicators */
+      }
+      .slide-content .eyebrow {
+        color: rgba(255,255,255,0.85);
+        font-family: var(--font-body);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+      .slide-content h2 {
+        font-family: var(--font-body); /* Using the cleaner sans-serif instead of display */
+        font-size: clamp(2.3rem, 8vw, 4.5rem);
+        font-weight: 800;
+        margin: 0.5rem 0 1.25rem;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        max-width: 14ch;
+      }
+      .slide-content p {
+        font-family: var(--font-body);
+        font-size: clamp(1rem, 2.5vw, 1.25rem);
+        font-weight: 500;
+        color: rgba(255,255,255,0.95);
+        margin-bottom: 2.5rem;
+        max-width: 600px;
+        line-height: 1.5;
+      }
+      .slide-control {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255,255,255,0.15);
+        color: var(--color-white);
+        border: 1px solid rgba(255,255,255,0.3);
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 2;
+        transition: background 0.3s ease, transform 0.3s ease;
+        backdrop-filter: blur(4px);
+      }
+      .slide-control svg { width: 1.5rem; height: 1.5rem; }
+      .slide-control:hover {
+        background: rgba(255,255,255,0.3);
+        transform: translateY(-50%) scale(1.05);
+      }
+      .slide-control.prev { left: clamp(1rem, 3vw, 2rem); }
+      .slide-control.next { right: clamp(1rem, 3vw, 2rem); }
+      .slide-indicators {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.75rem;
+        z-index: 2;
+      }
+      .indicator {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.3);
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        transition: background 0.3s ease, transform 0.3s ease;
+      }
+      .indicator.is-active {
+        background: var(--color-white);
+        transform: scale(1.4);
+      }
+
+      @media (max-width: 699px) {
+        .slideshow-container {
+          height: clamp(560px, 72vh, 640px);
+        }
+
+        .slide-control {
+          display: none;
+        }
+      }
+
+      /* ── Shopify-friendly Collection List ── */
+      .collection-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+      }
+      .collection-card {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-card);
+        transition: transform 0.3s ease, border-color 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .collection-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(30, 159, 214, 0.4);
+      }
+      .collection-image {
+        aspect-ratio: 4 / 3;
+        background: linear-gradient(135deg, var(--color-teal-100), var(--color-sand-100));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-teal-700);
+      }
+      .collection-image svg { width: 3rem; height: 3rem; opacity: 0.5; }
+      .collection-info {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1;
+      }
+      .collection-info h3 {
+        margin: 0 0 0.5rem;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--color-ink-900);
+      }
+      .collection-info p {
+        margin: 0 0 1rem;
+        font-size: 0.93rem;
+        color: var(--color-ink-700);
+        line-height: 1.5;
+        flex: 1;
+      }
+      
+      /* ── Shopify-friendly Featured Products Grid ── */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .product-card {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.5);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        transition: box-shadow 0.3s ease, transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .product-card:hover {
+        box-shadow: var(--shadow-soft);
+        transform: translateY(-2px);
+      }
+      .product-image {
+        aspect-ratio: 1 / 1;
+        background: rgba(14, 95, 146, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .product-image svg { width: 2rem; height: 2rem; color: var(--color-teal-500); opacity: 0.5; }
+      .product-badge {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        background: var(--color-teal-900);
+        color: var(--color-white);
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+      }
+      .product-info {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .product-vendor {
+        font-size: 0.75rem;
+        color: var(--color-ink-500);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.2rem;
+      }
+      .product-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--color-ink-900);
+        margin: 0 0 0.4rem;
+        line-height: 1.3;
+      }
+      .product-price {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--color-teal-900);
+        margin-bottom: 1rem;
+      }
+      .product-action { margin-top: auto; }
+      .product-card .button {
+        width: 100%;
+        padding: 0.6rem;
+        font-size: 0.85rem;
+      }
+
+      /* ── Delivery info ── */
+      .delivery-info-card {
+        background: linear-gradient(135deg, var(--color-teal-900), var(--color-teal-800));
+        border-radius: var(--radius-xl);
+        padding: clamp(2rem, 5vw, 3rem);
+        color: var(--color-white);
+        box-shadow: var(--shadow-soft);
+      }
+      .delivery-info-card .eyebrow { color: rgba(255,255,255,0.72); }
+      .delivery-info-card h2 {
+        margin: 0.5rem 0 1rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--color-white);
+      }
+      .delivery-steps {
+        display: grid;
+        gap: 1.25rem;
+        counter-reset: delivery-step;
+        list-style: none;
+        margin: 0; padding: 0;
+      }
+      .delivery-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        counter-increment: delivery-step;
+      }
+      .step-number {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.15);
+        color: var(--color-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 0.88rem;
+        flex-shrink: 0;
+        border: 1px solid rgba(255,255,255,0.2);
+      }
+      .step-content { display: grid; gap: 0.2rem; }
+      .step-content strong { font-weight: 800; font-size: 1rem; color: var(--color-white); }
+      .step-content span { font-size: 0.9rem; line-height: 1.55; color: rgba(255,255,255,0.84); }
+
+      /* ── FAQs ── */
+      .faq-list { display: grid; gap: var(--space-3); }
+      .faq-item {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-card);
+        transition: border-color 0.3s ease;
+      }
+      .faq-item:hover { border-color: rgba(30, 159, 214, 0.4); }
+      .faq-trigger {
+        width: 100%;
+        padding: 1.2rem 1.5rem;
+        border: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: transparent;
+        text-align: left;
+        font-weight: 800;
+        font-size: 0.97rem;
+        color: var(--color-ink-900);
+        cursor: pointer;
+        gap: 1rem;
+      }
+      .faq-icon {
+        width: 1.6rem; height: 1.6rem;
+        border-radius: 999px;
+        background: rgba(14, 95, 146, 0.07);
+        color: var(--color-teal-900);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.2rem;
+        font-weight: 300;
+        transition: background 0.3s ease, transform 0.3s ease;
+      }
+      .faq-trigger[aria-expanded="true"] .faq-icon {
+        background: var(--color-teal-900);
+        color: var(--color-white);
+        transform: rotate(45deg);
+      }
+      .faq-panel {
+        padding: 0 1.5rem 1.3rem;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: var(--color-ink-700);
+        display: none;
+      }
+      .faq-panel.is-open { display: block; }
+
+      @media (min-width: 640px) {
+        .collection-grid { grid-template-columns: repeat(2, 1fr); }
+        .product-grid { gap: 1.5rem; }
+      }
+      @media (min-width: 960px) {
+        .product-grid { grid-template-columns: repeat(4, 1fr); }
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
+
     <header class="site-header" data-header>
       <div class="announcement-bar">
         <div class="announcement-inner">
-          <strong>Hospital gifts with heart.</strong>
-          <span>Designed to make sending support easier for families, visitors, and community members.</span>
+          <strong>Hospital delivery for Saint John Regional Hospital patients.</strong>
         </div>
       </div>
       <div class="nav-inner">
-        <a class="brand" href="../index.html">
+        <a class="brand" href="../index.html" aria-label="Brighten Group home">
           <img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo">
-          <span class="brand-text"><strong>Brighten Group</strong><small>Shop with purpose</small></span>
+          <span class="brand-text">
+            <strong>Brighten Group</strong>
+            <small>Hospital support in Saint John</small>
+          </span>
         </a>
         <nav class="desktop-nav" aria-label="Primary">
           <ul class="nav-list">
-            <li><a class="nav-link" href="../shop/index.html">Shop</a></li>
+            <li><a class="nav-link" href="../shop/index.html" aria-current="page">Shop</a></li>
             <li><a class="nav-link" href="../programs/index.html">Programs</a></li>
             <li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li>
             <li><a class="nav-link" href="../about/index.html">About</a></li>
             <li><a class="nav-link" href="../stories/index.html">Stories</a></li>
-            <li><a class="nav-link" href="../support-us/index.html">Support</a></li>
             <li><a class="nav-link" href="../contact/index.html">Contact</a></li>
           </ul>
         </nav>
         <div class="nav-actions">
-          <a class="button" href="../support-us/index.html#donate">Donate</a>
-          <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle><span aria-hidden="true"></span></button>
+          <a class="button" href="../volunteer/index.html">Volunteer</a>
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+            <span aria-hidden="true"></span>
+          </button>
         </div>
       </div>
-      <div class="site-shell mobile-panel" id="mobile-menu" data-mobile-panel>
+      <div class="mobile-panel" id="mobile-menu" data-mobile-panel>
         <nav aria-label="Mobile">
           <ul class="nav-list">
-            <li><a class="nav-link" href="../shop/index.html">Shop</a></li>
-            <li><a class="nav-link" href="../programs/index.html">Programs</a></li>
-            <li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li>
-            <li><a class="nav-link" href="../about/index.html">About</a></li>
-            <li><a class="nav-link" href="../stories/index.html">Stories</a></li>
-            <li><a class="nav-link" href="../support-us/index.html">Support</a></li>
-            <li><a class="nav-link" href="../contact/index.html">Contact</a></li>
+            <li><a class="nav-link" href="../shop/index.html">Shop gifts and delivery</a></li>
+            <li><a class="nav-link" href="../programs/index.html">Programs and applications</a></li>
+            <li><a class="nav-link" href="../volunteer/index.html">Volunteer opportunities</a></li>
+            <li><a class="nav-link" href="../about/index.html">About Brighten Group</a></li>
+            <li><a class="nav-link" href="../stories/index.html">Stories and updates</a></li>
+            <li><a class="nav-link" href="../contact/index.html">Contact and FAQs</a></li>
           </ul>
         </nav>
       </div>
     </header>
+
     <main id="main">
-      <section class="page-hero">
-        <div class="section-grid">
-          <span class="eyebrow">Shop</span>
-          <h1>Thoughtful hospital gifts, essentials, and uniforms in one warm shopping experience.</h1>
-          <p class="max-copy">The shop experience is organized around real use cases: sending comfort to a patient, buying practical essentials, supporting local makers, and arranging hospital room delivery with confidence.</p>
+
+      <!-- Slideshow Hero -->
+      <section class="shop-slideshow" aria-label="Shop highlights">
+        <div class="slideshow-container" data-slideshow>
+          
+          <!-- Slide 1 -->
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <div class="slide-bg" style="background: linear-gradient(135deg, rgba(14, 95, 146, 0.75) 0%, rgba(30, 159, 214, 0.5) 100%), linear-gradient(180deg, var(--color-teal-800) 0%, var(--color-teal-900) 100%);"></div>
+            <div class="slide-content">
+              <span class="eyebrow">Gift Shop</span>
+              <h2>Hospital gifts delivered right to the room.</h2>
+              <p>Every purchase directly funds patient comfort programs at Saint John Regional Hospital.</p>
+              <a href="#collections" class="button" style="background: var(--color-white); color: var(--color-teal-900);">Shop by Category</a>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+            <div class="slide-bg" style="background: linear-gradient(135deg, rgba(47, 124, 88, 0.75) 0%, rgba(14, 95, 146, 0.65) 100%), linear-gradient(180deg, var(--color-teal-900) 0%, #1f4863 100%);"></div>
+            <div class="slide-content">
+              <span class="eyebrow">Comfort Baskets</span>
+              <h2>Curated bundles for rest and recovery.</h2>
+              <p>Send a complete package of care to your loved one to help them through their stay.</p>
+              <a href="#featured-products" class="button" style="background: var(--color-white); color: var(--color-teal-900);">Shop Baskets</a>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+            <div class="slide-bg" style="background: linear-gradient(135deg, rgba(255, 180, 0, 0.6) 0%, rgba(227, 234, 102, 0.3) 100%), linear-gradient(180deg, var(--color-teal-900) 0%, #153c54 100%);"></div>
+            <div class="slide-content">
+              <span class="eyebrow">Staff Uniforms</span>
+              <h2>Dependable workwear for healthcare staff.</h2>
+              <p>High-quality scrubs and essentials for the professionals who care for our community.</p>
+              <a href="#collections" class="button" style="background: var(--color-white); color: var(--color-teal-900);">Shop Uniforms</a>
+            </div>
+          </div>
+
+        </div>
+        
+        <button class="slide-control prev" aria-label="Previous slide" data-slide-prev>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="slide-control next" aria-label="Next slide" data-slide-next>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        
+        <div class="slide-indicators">
+          <button class="indicator is-active" aria-label="Go to slide 1" data-slide-to="0"></button>
+          <button class="indicator" aria-label="Go to slide 2" data-slide-to="1"></button>
+          <button class="indicator" aria-label="Go to slide 3" data-slide-to="2"></button>
         </div>
       </section>
-      <section class="section section-alt">
-        <div class="page-grid">
-          <aside class="sidebar">
-            <div class="sidebar-card sticky-nav">
-              <h2>Shop sections</h2>
-              <ul class="subnav-list">
-                <li><a href="#all-gifts">All Gifts</a></li>
-                <li><a href="#gifts-for-patients">Gifts for Patients</a></li>
-                <li><a href="#comfort-baskets">Comfort Baskets</a></li>
-                <li><a href="#snacks-essentials">Snacks &amp; Essentials</a></li>
-                <li><a href="#uniforms">Uniforms</a></li>
-                <li><a href="#seasonal-gifts">Seasonal Gifts</a></li>
-                <li><a href="#local-essentials">Local Essentials</a></li>
-                <li><a href="#hospital-delivery">Hospital Delivery</a></li>
-                <li><a href="#new-arrivals">New Arrivals</a></li>
-                <li><a href="#best-sellers">Best Sellers</a></li>
-                <li><a href="#faqs-delivery-information">FAQs &amp; Delivery Information</a></li>
-              </ul>
+
+      <!-- Shop by Category (Shopify Collection List) -->
+      <section class="section" id="collections">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Shop by Category</span>
+            <h2>Find exactly what you need.</h2>
+          </div>
+
+          <div class="collection-grid" data-reveal>
+            <div class="collection-card">
+              <div class="collection-image">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <div class="collection-info">
+                <h3>Comfort Baskets</h3>
+                <p>Curated bundles for rest, recovery, and extended hospital stays.</p>
+                <a href="#featured-products" class="button-link" style="font-weight: 800; color: var(--color-teal-900);">Shop collection &rarr;</a>
+              </div>
             </div>
-          </aside>
-          <div class="stack">
-            <section class="section-anchor" id="all-gifts" data-reveal>
-              <div class="highlight-panel">
-                <span class="eyebrow">All Gifts</span>
-                <h2>Browse across every category with clear emotional intent and delivery guidance.</h2>
-                <p>All Gifts acts as the master collection page, helping people filter by patient comfort, celebration, essentials, staff appreciation, or local support.</p>
-                <ul class="pill-list">
-                  <li>Patient comfort</li>
-                  <li>Get well soon</li>
-                  <li>Family support</li>
-                  <li>Staff appreciation</li>
-                </ul>
+            
+            <div class="collection-card">
+              <div class="collection-image">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5"/><path d="M8 9h8"/><path d="M8 13h8"/></svg>
               </div>
-            </section>
-            <section class="section-anchor" id="gifts-for-patients" data-reveal>
-              <div class="card">
-                <div class="card-body">
-                  <span class="eyebrow">Gifts for Patients</span>
-                  <h2>Calm, cheerful, and hospital-friendly gifts.</h2>
-                  <p>Designed for bedside suitability, emotional reassurance, and easy selection by families who may be shopping under stress.</p>
-                </div>
+              <div class="collection-info">
+                <h3>Snacks & Essentials</h3>
+                <p>Practical items, magazines, and treats for patients and visiting family.</p>
+                <a href="#featured-products" class="button-link" style="font-weight: 800; color: var(--color-teal-900);">Shop collection &rarr;</a>
               </div>
-            </section>
-            <section class="section-anchor" id="comfort-baskets" data-reveal>
-              <div class="card">
-                <div class="card-body">
-                  <span class="eyebrow">Comfort Baskets</span>
-                  <h2>Curated bundles that feel generous without overwhelming.</h2>
-                  <p>Suggested basket themes can include rest and recovery, local welcome, family support, and extended-stay comfort.</p>
-                </div>
+            </div>
+
+            <div class="collection-card">
+              <div class="collection-image">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H5v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10h1.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
               </div>
-            </section>
-            <section class="section-anchor" id="snacks-essentials" data-reveal>
-              <div class="card">
-                <div class="card-body">
-                  <span class="eyebrow">Snacks &amp; Essentials</span>
-                  <h2>Practical support for long waits, long days, and unexpected stays.</h2>
-                  <p>This category balances convenience, hospital appropriateness, and comfort-focused utility.</p>
-                </div>
+              <div class="collection-info">
+                <h3>Staff Uniforms</h3>
+                <p>Dependable scrubs and medical workwear for healthcare professionals.</p>
+                <a href="#featured-products" class="button-link" style="font-weight: 800; color: var(--color-teal-900);">Shop collection &rarr;</a>
               </div>
-            </section>
-            <section class="section-anchor" id="uniforms" data-reveal>
-              <div class="card">
-                <div class="card-body">
-                  <span class="eyebrow">Uniforms</span>
-                  <h2>Easy access to dependable workwear for healthcare staff.</h2>
-                  <p>Uniform browsing is separated from patient gifting while still connected to the larger nonprofit mission.</p>
-                </div>
+            </div>
+
+            <div class="collection-card">
+              <div class="collection-image">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
               </div>
-            </section>
-            <section class="section-anchor" id="seasonal-gifts" data-reveal>
-              <div class="card">
-                <div class="card-body">
-                  <span class="eyebrow">Seasonal Gifts</span>
-                  <h2>Fresh moments for holidays, milestones, and community campaigns.</h2>
-                  <p>Seasonal pages can highlight occasions, limited bundles, and timely giving campaigns that feel relevant and shareable.</p>
-                </div>
+              <div class="collection-info">
+                <h3>Seasonal Gifts</h3>
+                <p>Specialty items and local goods perfect for timely celebrations.</p>
+                <a href="#featured-products" class="button-link" style="font-weight: 800; color: var(--color-teal-900);">Shop collection &rarr;</a>
               </div>
-            </section>
-            <section class="section-anchor" id="local-essentials" data-reveal>
-              <div class="card">
-                <div class="card-body">
-                  <span class="eyebrow">Local Essentials</span>
-                  <h2>Products that keep the experience rooted in Saint John.</h2>
-                  <p>Local makers and familiar items help build trust, distinctiveness, and community pride.</p>
-                </div>
-              </div>
-            </section>
-            <section class="section-anchor" id="hospital-delivery" data-reveal>
-              <div class="banner-card delivery-banner">
-                <span class="eyebrow eyebrow-light">Hospital Delivery</span>
-                <h2>Delivery information is treated as a conversion feature, not a footnote.</h2>
-                <ul class="detail-list text-light">
-                  <li>Clear room-delivery expectations and timing notes.</li>
-                  <li>Guidance for patient name, unit details, and substitute options.</li>
-                  <li>Reassurance language to reduce uncertainty for family shoppers.</li>
-                </ul>
-              </div>
-            </section>
-            <section class="section-anchor" id="new-arrivals" data-reveal>
-              <div class="card">
-                <div class="card-body">
-                  <span class="eyebrow">New Arrivals</span>
-                  <h2>Rotating freshness that gives repeat supporters a reason to return.</h2>
-                  <p>New arrivals can showcase seasonal bundles, local additions, and volunteer-curated favorites.</p>
-                </div>
-              </div>
-            </section>
-            <section class="section-anchor" id="best-sellers" data-reveal>
-              <div class="tabs" data-tabs>
-                <div class="tab-list" role="tablist" aria-label="Best seller types">
-                  <button class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="tab-occasions">Occasion-based</button>
-                  <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="tab-comfort" tabindex="-1">Comfort-led</button>
-                  <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="tab-staff" tabindex="-1">Staff picks</button>
-                </div>
-                <section class="tab-panel" id="tab-occasions" role="tabpanel">
-                  <h2>Best sellers that match why someone is shopping today.</h2>
-                  <p>Get-well wishes, post-surgery support, family encouragement, and seasonal care moments.</p>
-                </section>
-                <section class="tab-panel" id="tab-comfort" role="tabpanel" hidden>
-                  <h2>Comfort-led best sellers</h2>
-                  <p>Soft textures, hydration support, practical add-ons, and curated bundles for longer stays.</p>
-                </section>
-                <section class="tab-panel" id="tab-staff" role="tabpanel" hidden>
-                  <h2>Staff picks</h2>
-                  <p>Frequently recommended items that work well for room delivery and family gifting.</p>
-                </section>
-              </div>
-            </section>
-            <section class="section-anchor" id="faqs-delivery-information" data-reveal>
-              <div class="accordion">
-                <article class="accordion-item">
-                  <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="shop-faq-1" data-accordion-trigger>
-                    How does hospital delivery work?
-                  </button>
-                  <div class="accordion-panel" id="shop-faq-1">
-                    Orders are designed around Saint John Regional Hospital delivery workflows, with clear notes for patient details, timing expectations, and contact follow-up when needed.
-                  </div>
-                </article>
-                <article class="accordion-item">
-                  <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="shop-faq-2" data-accordion-trigger>
-                    What if a patient is discharged before delivery?
-                  </button>
-                  <div class="accordion-panel" id="shop-faq-2" hidden>
-                    The delivery content structure supports substitute pickup, redirection, or team follow-up guidance so shoppers feel supported rather than stranded.
-                  </div>
-                </article>
-                <article class="accordion-item">
-                  <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="shop-faq-3" data-accordion-trigger>
-                    Can the shop support donors and mission-minded buyers too?
-                  </button>
-                  <div class="accordion-panel" id="shop-faq-3" hidden>
-                    Yes. Throughout the journey, the design reminds people that purchases help sustain comfort programs and community support initiatives.
-                  </div>
-                </article>
-              </div>
-            </section>
+            </div>
           </div>
         </div>
       </section>
+
+      <!-- Featured Products (Shopify Featured Collection) -->
+      <section class="section section-alt" id="featured-products">
+        <div class="section-grid">
+          <div class="section-heading center" data-reveal>
+            <span class="eyebrow">Best Sellers</span>
+            <h2>Most requested for hospital delivery.</h2>
+            <p>Thoughtful gifts specifically selected for bedside suitability and emotional comfort.</p>
+          </div>
+
+          <div class="product-grid" data-reveal>
+            
+            <div class="product-card">
+              <div class="product-image">
+                <span class="product-badge">Best Seller</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="product-info">
+                <span class="product-vendor">Brighten Group</span>
+                <h3 class="product-title">Rest & Recovery Comfort Basket</h3>
+                <span class="product-price">$45.00 CAD</span>
+                <div class="product-action">
+                  <a href="#hospital-delivery-information" class="button">View details</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="product-info">
+                <span class="product-vendor">Brighten Group</span>
+                <h3 class="product-title">Thinking of You Snack Bundle</h3>
+                <span class="product-price">$25.00 CAD</span>
+                <div class="product-action">
+                  <a href="#hospital-delivery-information" class="button">View details</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="product-info">
+                <span class="product-vendor">Local Maker</span>
+                <h3 class="product-title">Hand-Poured Soy Candle (Unscented)</h3>
+                <span class="product-price">$18.00 CAD</span>
+                <div class="product-action">
+                  <a href="#hospital-delivery-information" class="button">View details</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <span class="product-badge">Staff Pick</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="product-info">
+                <span class="product-vendor">Medical Supply</span>
+                <h3 class="product-title">Premium Scrub Top - Navy</h3>
+                <span class="product-price">$38.00 CAD</span>
+                <div class="product-action">
+                  <a href="#hospital-delivery-information" class="button">View details</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="center" style="margin-top: 2rem;" data-reveal>
+            <a href="#collections" class="button-secondary">Browse all products</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hospital delivery info (Image with Text equivalent) -->
+      <section class="section" id="hospital-delivery-information">
+        <div class="section-grid">
+          <div class="delivery-info-card" data-reveal>
+            <span class="eyebrow">Hospital Delivery</span>
+            <h2>How gift delivery to patients works.</h2>
+            <ol class="delivery-steps">
+              <li class="delivery-step">
+                <span class="step-number">1</span>
+                <div class="step-content">
+                  <strong>Call or visit the shop</strong>
+                  <span>Call us at 506.648.6691 or visit the gift shop in the Main Lobby to browse available items and place your order.</span>
+                </div>
+              </li>
+              <li class="delivery-step">
+                <span class="step-number">2</span>
+                <div class="step-content">
+                  <strong>Provide patient details</strong>
+                  <span>We'll need the patient's name and room number. If you don't know the room, the hospital switchboard can help you find it.</span>
+                </div>
+              </li>
+              <li class="delivery-step">
+                <span class="step-number">3</span>
+                <div class="step-content">
+                  <strong>Include a personal message</strong>
+                  <span>You can include a handwritten card with your order. Let us know what you'd like to say and we'll prepare it for you.</span>
+                </div>
+              </li>
+              <li class="delivery-step">
+                <span class="step-number">4</span>
+                <div class="step-content">
+                  <strong>We deliver to the room</strong>
+                  <span>Our volunteers hand-deliver your gift directly to the patient's room during shop hours, Monday through Friday.</span>
+                </div>
+              </li>
+            </ol>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+              <a class="button" href="tel:5066486691" style="background: var(--color-white); color: var(--color-teal-900);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .46h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.46a16 16 0 006.29 6.29l1.36-1.36a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                Call to order
+              </a>
+              <a class="button" href="../contact/index.html" style="background: rgba(255,255,255,0.15); color: var(--color-white); border: 1px solid rgba(255,255,255,0.3);">Contact shop</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop FAQs -->
+      <section class="section section-alt" id="faqs">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Shop Policies & FAQs</span>
+            <h2>Common questions, answered.</h2>
+          </div>
+
+          <div class="faq-list" data-reveal>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                Can I order online?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                We are currently processing orders by phone to ensure smooth hospital delivery coordination. Online ordering will be launching soon. In the meantime, please call us at <a href="tel:5066486691">506.648.6691</a>.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                What if the patient is discharged before delivery?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                If a patient is discharged before we can deliver your gift, we will contact you to arrange an alternative. We can hold the item for pickup by family, redirect it if appropriate, or process a refund.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                Are there any restricted items?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Yes. For patient safety, certain wards (like Intensive Care) have restrictions on live plants, flowers, or specific food items. Scented products are restricted hospital-wide. Our team will verify the patient's unit and ensure your chosen gift is permitted before finalizing the order.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                Do you deliver on weekends?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Currently, the gift shop and volunteer delivery service operate Monday through Friday, 8:30 AM to 7:00 PM. Orders placed over the weekend will be processed the next business day.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
+
     <footer class="footer">
       <div class="footer-grid">
-        <div class="stack"><a class="brand" href="../index.html"><img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo"><span class="brand-text"><strong>Brighten Group</strong><small>Saint John, NB</small></span></a><p>Thoughtful shopping that supports hospital care and nonprofit programming.</p></div>
-        <div><h2>Explore</h2><ul class="footer-list"><li><a href="../programs/index.html">Programs</a></li><li><a href="../volunteer/index.html">Volunteer</a></li><li><a href="../stories/index.html">Stories</a></li></ul></div>
-        <div><h2>Support</h2><ul class="footer-list"><li><a href="../support-us/index.html#donate">Donate</a></li><li><a href="../support-us/index.html#monthly-giving">Monthly Giving</a></li><li><a href="../support-us/index.html#ways-to-help">Ways to Help</a></li></ul></div>
-        <div><h2>Contact</h2><ul class="footer-list"><li><a href="../contact/index.html#contact-information">Contact Information</a></li><li><a href="../contact/index.html#store-hours-locations">Store Hours &amp; Locations</a></li><li><a href="../contact/index.html#accessibility-information">Accessibility</a></li></ul></div>
+        <div class="stack">
+          <a class="brand" href="../index.html">
+            <img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo">
+            <span class="brand-text">
+              <strong>Brighten Group</strong>
+              <small>Saint John, NB</small>
+            </span>
+          </a>
+          <p>Hospital gifts, patient comfort programs, volunteer opportunities, and community support connected through one mission-led experience.</p>
+          <div class="footer-social" aria-label="Social media">
+            <a href="https://www.facebook.com/BrightenGroup" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/brightengroup/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.linkedin.com/company/brightengroup" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <h2>Shop</h2>
+          <ul class="footer-list">
+            <li><a href="../shop/index.html#collections">All gifts</a></li>
+            <li><a href="../shop/index.html#hospital-delivery-information">Hospital delivery</a></li>
+            <li><a href="../shop/index.html#featured-products">Best sellers</a></li>
+            <li><a href="../shop/index.html#faqs">Delivery FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Get Involved</h2>
+          <ul class="footer-list">
+            <li><a href="../programs/index.html#patient-comfort-programs">Programs</a></li>
+            <li><a href="../volunteer/index.html#volunteer-opportunities">Volunteer</a></li>
+            <li><a href="../stories/index.html#campaigns">Campaigns</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul class="footer-list">
+            <li><a href="../contact/index.html#contact-information">Contact information</a></li>
+            <li><a href="../contact/index.html#hospital-delivery-information">Delivery help</a></li>
+            <li><a href="../contact/index.html#faqs">FAQs</a></li>
+            <li><a href="../contact/index.html#accessibility-information">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Brighten Group. Supporting care connected to Saint John Regional Hospital.</span>
+        <span><a href="../about/index.html#community-impact">Community impact</a></span>
       </div>
     </footer>
+
     <script src="../assets/js/navigation.js" defer></script>
-    <script src="../assets/js/forms.js" defer></script>
     <script src="../assets/js/main.js" defer></script>
+    <script>
+      // Simple FAQ accordion
+      document.querySelectorAll('.faq-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', !expanded);
+          btn.nextElementSibling.classList.toggle('is-open');
+        });
+      });
+
+      // Slideshow logic
+      document.addEventListener('DOMContentLoaded', () => {
+        const container = document.querySelector('[data-slideshow]');
+        if (container) {
+          const slides = container.querySelectorAll('.slide');
+          const prevBtn = document.querySelector('[data-slide-prev]');
+          const nextBtn = document.querySelector('[data-slide-next]');
+          const indicators = document.querySelectorAll('[data-slide-to]');
+          let currentSlide = 0;
+          let slideInterval;
+          
+          function goToSlide(index) {
+            if (index < 0) index = slides.length - 1;
+            if (index >= slides.length) index = 0;
+            currentSlide = index;
+            container.style.transform = `translateX(-${currentSlide * 100}%)`;
+            indicators.forEach((ind, i) => {
+              ind.classList.toggle('is-active', i === currentSlide);
+            });
+            resetInterval();
+          }
+          
+          function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(() => {
+              goToSlide(currentSlide + 1);
+            }, 6000);
+          }
+          
+          prevBtn?.addEventListener('click', () => goToSlide(currentSlide - 1));
+          nextBtn?.addEventListener('click', () => goToSlide(currentSlide + 1));
+          indicators.forEach(ind => {
+            ind.addEventListener('click', (e) => {
+              goToSlide(parseInt(e.target.dataset.slideTo, 10));
+            });
+          });
+          
+          resetInterval();
+        }
+      });
+    </script>
   </body>
 </html>

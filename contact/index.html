@@ -3,36 +3,755 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Contact Brighten Group | Delivery, Hours, Accessibility, and Inquiries</title>
-    <meta name="description" content="Contact Brighten Group for hospital gift delivery details, store hours and locations, accessibility information, FAQs, and general inquiries in Saint John.">
+    <title>Contact | Brighten Group – Reach Us at Saint John Regional Hospital</title>
+    <meta name="description" content="Contact Brighten Group at Saint John Regional Hospital. Find our location, hours, phone number, hospital delivery information, and answers to frequently asked questions.">
+    <meta name="keywords" content="contact Brighten Group, hospital gift shop contact Saint John, hospital delivery contact, Brighten Group phone number">
+    <meta name="theme-color" content="#147cb4">
+    <link rel="icon" href="../assets/images/logo/brighten-logo.webp" type="image/webp">
     <link rel="stylesheet" href="../assets/css/variables.css">
     <link rel="stylesheet" href="../assets/css/layout.css">
     <link rel="stylesheet" href="../assets/css/components.css">
     <link rel="stylesheet" href="../assets/css/utilities.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
     <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+      /* ── Page Hero ── */
+      .page-hero-contact {
+        background:
+          linear-gradient(135deg, rgba(14, 95, 146, 0.9) 0%, rgba(20, 124, 180, 0.72) 100%),
+          linear-gradient(180deg, var(--color-teal-100) 0%, var(--color-sand-100) 100%);
+        padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+      }
+      .page-hero-contact .hero-copy h1 { color: var(--color-white); text-shadow: 0 2px 18px rgba(10, 36, 54, 0.28); }
+      .page-hero-contact .hero-copy p { color: rgba(255,255,255,0.9); font-size: clamp(1rem, 2vw, 1.2rem); }
+
+      /* ── Contact info cards ── */
+      .contact-cards-grid {
+        display: grid;
+        gap: var(--space-4);
+      }
+      .contact-info-card {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-lg);
+        padding: 1.75rem;
+        box-shadow: var(--shadow-card);
+        display: grid;
+        gap: 1rem;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+      }
+      .contact-info-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(30, 159, 214, 0.4);
+      }
+      .contact-card-header {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .contact-icon {
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: var(--radius-sm);
+        background: rgba(14, 95, 146, 0.07);
+        color: var(--color-teal-900);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .contact-icon svg { width: 1.35rem; height: 1.35rem; }
+      .contact-info-card h3 {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-teal-900);
+      }
+      .contact-info-card p, .contact-info-card address {
+        margin: 0;
+        font-size: 0.97rem;
+        line-height: 1.6;
+        color: var(--color-ink-700);
+        font-style: normal;
+      }
+      .contact-info-card a {
+        color: var(--color-teal-800);
+        font-weight: 700;
+        transition: color 0.2s ease;
+      }
+      .contact-info-card a:hover { color: var(--color-teal-700); }
+      .contact-highlight {
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: var(--color-ink-900);
+        letter-spacing: -0.02em;
+        display: block;
+      }
+
+      /* ── Hours table ── */
+      .hours-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.93rem;
+      }
+      .hours-table tr { border-bottom: 1px solid rgba(208, 231, 244, 0.6); }
+      .hours-table tr:last-child { border-bottom: none; }
+      .hours-table td { padding: 0.6rem 0; color: var(--color-ink-700); }
+      .hours-table td:first-child { font-weight: 700; color: var(--color-ink-900); }
+      .hours-table td:last-child { text-align: right; }
+      .hours-today { background: rgba(14, 95, 146, 0.05); border-radius: var(--radius-sm); }
+      .hours-today td { color: var(--color-teal-900) !important; font-weight: 800 !important; padding: 0.6rem 0.5rem; }
+
+      /* ── Contact form ── */
+      .contact-form-card {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-xl);
+        padding: clamp(2rem, 5vw, 3rem);
+        box-shadow: var(--shadow-soft);
+        position: relative;
+        overflow: hidden;
+      }
+      .contact-form-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, var(--color-teal-700), var(--color-teal-900));
+      }
+      .contact-form-card h2 {
+        margin: 0 0 0.5rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--color-ink-900);
+      }
+      .contact-form-card > p {
+        margin: 0 0 2rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--color-ink-700);
+      }
+      .contact-form { display: grid; gap: 1.25rem; }
+      .field-row-2 { display: grid; gap: 1rem; }
+      .field-group label {
+        display: block;
+        font-weight: 800;
+        font-size: 0.9rem;
+        color: var(--color-ink-900);
+        margin-bottom: 0.4rem;
+      }
+      .field-group input,
+      .field-group select,
+      .field-group textarea {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--color-border);
+        background: rgba(255, 255, 255, 0.98);
+        font-size: 0.95rem;
+        color: var(--color-ink-900);
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        box-sizing: border-box;
+      }
+      .field-group input:focus,
+      .field-group select:focus,
+      .field-group textarea:focus {
+        outline: none;
+        border-color: var(--color-teal-700);
+        box-shadow: 0 0 0 4px rgba(30, 159, 214, 0.08);
+      }
+      .field-group textarea { resize: vertical; min-height: 6rem; }
+
+      /* ── Delivery info ── */
+      .delivery-info-card {
+        background: linear-gradient(135deg, var(--color-teal-900), var(--color-teal-800));
+        border-radius: var(--radius-xl);
+        padding: clamp(2rem, 5vw, 3rem);
+        color: var(--color-white);
+        box-shadow: var(--shadow-soft);
+      }
+      .delivery-info-card .eyebrow { color: rgba(255,255,255,0.72); }
+      .delivery-info-card h2 {
+        margin: 0.5rem 0 1rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--color-white);
+      }
+      .delivery-steps {
+        display: grid;
+        gap: 1.25rem;
+        counter-reset: delivery-step;
+        list-style: none;
+        margin: 0; padding: 0;
+      }
+      .delivery-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        counter-increment: delivery-step;
+      }
+      .step-number {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.15);
+        color: var(--color-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 0.88rem;
+        flex-shrink: 0;
+        border: 1px solid rgba(255,255,255,0.2);
+      }
+      .step-content { display: grid; gap: 0.2rem; }
+      .step-content strong { font-weight: 800; font-size: 1rem; color: var(--color-white); }
+      .step-content span { font-size: 0.9rem; line-height: 1.55; color: rgba(255,255,255,0.84); }
+
+      /* ── FAQs ── */
+      .faq-list { display: grid; gap: var(--space-3); }
+      .faq-item {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-card);
+        transition: border-color 0.3s ease;
+      }
+      .faq-item:hover { border-color: rgba(30, 159, 214, 0.4); }
+      .faq-trigger {
+        width: 100%;
+        padding: 1.2rem 1.5rem;
+        border: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: transparent;
+        text-align: left;
+        font-weight: 800;
+        font-size: 0.97rem;
+        color: var(--color-ink-900);
+        cursor: pointer;
+        gap: 1rem;
+      }
+      .faq-icon {
+        width: 1.6rem; height: 1.6rem;
+        border-radius: 999px;
+        background: rgba(14, 95, 146, 0.07);
+        color: var(--color-teal-900);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.2rem;
+        font-weight: 300;
+        transition: background 0.3s ease, transform 0.3s ease;
+      }
+      .faq-trigger[aria-expanded="true"] .faq-icon {
+        background: var(--color-teal-900);
+        color: var(--color-white);
+        transform: rotate(45deg);
+      }
+      .faq-panel {
+        padding: 0 1.5rem 1.3rem;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: var(--color-ink-700);
+        display: none;
+      }
+      .faq-panel.is-open { display: block; }
+      .faq-panel a { color: var(--color-teal-800); font-weight: 700; }
+
+      /* ── Accessibility ── */
+      .accessibility-card {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-lg);
+        padding: 1.75rem 2rem;
+        box-shadow: var(--shadow-card);
+      }
+      .accessibility-card h3 {
+        margin: 0 0 0.75rem;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--color-ink-900);
+        letter-spacing: -0.01em;
+      }
+      .accessibility-card p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--color-ink-700);
+      }
+      .accessibility-list {
+        list-style: none;
+        margin: 0.75rem 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+      .accessibility-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: 0.93rem;
+        color: var(--color-ink-700);
+      }
+      .accessibility-list li::before {
+        content: '';
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 999px;
+        background: var(--color-teal-700);
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 640px) {
+        .contact-cards-grid { grid-template-columns: repeat(2, 1fr); }
+        .field-row-2 { grid-template-columns: 1fr 1fr; }
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
+
     <header class="site-header" data-header>
-      <div class="announcement-bar"><div class="announcement-inner"><strong>Answers should feel easy to find.</strong><span>The contact experience brings together delivery guidance, accessibility, FAQs, and direct outreach in one calm, useful place.</span></div></div>
-      <div class="nav-inner"><a class="brand" href="../index.html"><img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo"><span class="brand-text"><strong>Brighten Group</strong><small>Contact</small></span></a><nav class="desktop-nav" aria-label="Primary"><ul class="nav-list"><li><a class="nav-link" href="../shop/index.html">Shop</a></li><li><a class="nav-link" href="../programs/index.html">Programs</a></li><li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li><li><a class="nav-link" href="../about/index.html">About</a></li><li><a class="nav-link" href="../stories/index.html">Stories</a></li><li><a class="nav-link" href="../support-us/index.html">Support</a></li><li><a class="nav-link" href="../contact/index.html">Contact</a></li></ul></nav><div class="nav-actions"><a class="button-secondary" href="#hospital-delivery-information">Delivery info</a><button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle><span aria-hidden="true"></span></button></div></div>
-      <div class="site-shell mobile-panel" id="mobile-menu" data-mobile-panel><nav aria-label="Mobile"><ul class="nav-list"><li><a class="nav-link" href="../shop/index.html">Shop</a></li><li><a class="nav-link" href="../programs/index.html">Programs</a></li><li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li><li><a class="nav-link" href="../about/index.html">About</a></li><li><a class="nav-link" href="../stories/index.html">Stories</a></li><li><a class="nav-link" href="../support-us/index.html">Support</a></li><li><a class="nav-link" href="../contact/index.html">Contact</a></li></ul></nav></div>
+      <div class="announcement-bar">
+        <div class="announcement-inner">
+          <strong>Hospital delivery for Saint John Regional Hospital patients.</strong>
+        </div>
+      </div>
+      <div class="nav-inner">
+        <a class="brand" href="../index.html" aria-label="Brighten Group home">
+          <img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo">
+          <span class="brand-text">
+            <strong>Brighten Group</strong>
+            <small>Hospital support in Saint John</small>
+          </span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../shop/index.html">Shop</a></li>
+            <li><a class="nav-link" href="../programs/index.html">Programs</a></li>
+            <li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li>
+            <li><a class="nav-link" href="../about/index.html">About</a></li>
+            <li><a class="nav-link" href="../stories/index.html">Stories</a></li>
+            <li><a class="nav-link" href="../contact/index.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a class="button" href="../shop/index.html#all-gifts">Shop gifts</a>
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-panel" id="mobile-menu" data-mobile-panel>
+        <nav aria-label="Mobile">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../shop/index.html">Shop gifts and delivery</a></li>
+            <li><a class="nav-link" href="../programs/index.html">Programs and applications</a></li>
+            <li><a class="nav-link" href="../volunteer/index.html">Volunteer opportunities</a></li>
+            <li><a class="nav-link" href="../about/index.html">About Brighten Group</a></li>
+            <li><a class="nav-link" href="../stories/index.html">Stories and updates</a></li>
+            <li><a class="nav-link" href="../contact/index.html">Contact and FAQs</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
+
     <main id="main">
-      <section class="page-hero"><div class="section-grid"><span class="eyebrow">Contact</span><h1>Questions, delivery details, and support information in one place.</h1><p class="max-copy">This page is built to reduce friction for families, visitors, supporters, volunteers, and staff who need answers quickly from mobile or desktop.</p></div></section>
-      <section class="section section-alt"><div class="page-grid"><aside class="sidebar"><div class="sidebar-card sticky-nav"><h2>Contact sections</h2><ul class="subnav-list"><li><a href="#contact-information">Contact Information</a></li><li><a href="#store-hours-locations">Store Hours &amp; Locations</a></li><li><a href="#hospital-delivery-information">Hospital Delivery Information</a></li><li><a href="#faqs">FAQs</a></li><li><a href="#inquiry-form">Inquiry Form</a></li><li><a href="#accessibility-information">Accessibility Information</a></li></ul></div></aside><div class="stack">
-        <section id="contact-information" class="section-anchor" data-reveal><div class="highlight-panel"><span class="eyebrow">Contact Information</span><h2>Brighten Group</h2><p>Saint John Regional Hospital community support experience, Saint John, New Brunswick, Canada.</p><ul class="detail-list"><li>Email: hello@brightengroup.ca</li><li>Phone: (506) 555-0144</li><li>Hours and delivery guidance are listed below.</li></ul></div></section>
-        <section id="store-hours-locations" class="section-anchor" data-reveal><div class="grid-2"><article class="card"><div class="card-body"><h2>Store Hours &amp; Locations</h2><p>Gift shop and support touchpoint details can live here, with room for seasonal schedule updates later.</p></div></article><article class="card"><div class="card-body"><h2>Hospital Delivery Information</h2><p>Fast answers for visitors and families sending gifts to Saint John Regional Hospital.</p></div></article></div></section>
-        <section id="hospital-delivery-information" class="section-anchor" data-reveal><div class="banner-card delivery-banner"><span class="eyebrow eyebrow-light">Hospital Delivery Information</span><h2>Clear guidance for room delivery, patient details, and practical next steps.</h2><p class="text-light">This area is optimized for the questions people ask most often when sending a supportive gift from outside the hospital.</p></div></section>
-        <section id="faqs" class="section-anchor" data-reveal><div class="accordion"><article class="accordion-item"><button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="contact-faq-1" data-accordion-trigger>How do I send a gift to a patient?</button><div class="accordion-panel" id="contact-faq-1">Use the shop and delivery sections together. The structure is designed to keep ordering and delivery details close to one another so information is easy to trust.</div></article><article class="accordion-item"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="contact-faq-2" data-accordion-trigger>Where can I ask about volunteering or partnerships?</button><div class="accordion-panel" id="contact-faq-2" hidden>The inquiry form can route questions about volunteer opportunities, corporate partnerships, programs, or media requests.</div></article></div></section>
-        <section id="inquiry-form" class="section-anchor" data-reveal><div class="form-card"><span class="eyebrow">Inquiry Form</span><h2>Send a message.</h2><form class="form-grid" data-form><div class="field-row"><div class="field-group"><label for="contact-name">Name</label><input id="contact-name" name="name" type="text" autocomplete="name" required></div><div class="field-group"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" required></div></div><div class="field-row"><div class="field-group"><label for="contact-topic">Topic</label><select id="contact-topic" name="topic" required><option value="">Select a topic</option><option>Hospital Delivery</option><option>Shop Order</option><option>Volunteer</option><option>Donation or Partnership</option><option>Programs</option><option>Accessibility</option></select></div><div class="field-group"><label for="contact-phone">Phone</label><input id="contact-phone" name="phone" type="tel" autocomplete="tel"></div></div><div class="field-group"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="6" required></textarea></div><button class="button" type="submit">Send inquiry</button><p class="status-message" data-form-status aria-live="polite"></p></form></div></section>
-        <section id="accessibility-information" class="section-anchor" data-reveal><div class="card"><div class="card-body"><span class="eyebrow">Accessibility Information</span><h2>Designed for readability, keyboard use, and clear interaction states.</h2><p>The website uses semantic structure, focus visibility, readable contrast, responsive spacing, and touch-friendly controls to support a wide range of users.</p></div></div></section>
-      </div></div></section>
+
+      <!-- Page Hero -->
+      <section class="page-hero-contact">
+        <div class="hero-grid">
+          <div class="hero-copy stack" data-reveal>
+            <span class="eyebrow" style="color: rgba(255,255,255,0.75);">Contact &amp; FAQs</span>
+            <h1>We're in the heart of the hospital.</h1>
+            <p>Find us in the Main Lobby of Saint John Regional Hospital, Monday through Friday. We're always happy to answer your questions in person, by phone, or by email.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact information -->
+      <section class="section" id="contact-information">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Contact Information</span>
+            <h2>Get in touch with us.</h2>
+          </div>
+
+          <div class="contact-cards-grid" data-reveal>
+
+            <div class="contact-info-card">
+              <div class="contact-card-header">
+                <div class="contact-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .46h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.46a16 16 0 006.29 6.29l1.36-1.36a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                </div>
+                <h3>Phone</h3>
+              </div>
+              <span class="contact-highlight"><a href="tel:5066486691" style="color: inherit; text-decoration: none;">506.648.6691</a></span>
+              <p>Call us during shop hours to place orders, ask about programs, or get general information. We love hearing from the community.</p>
+              <a class="button" href="tel:5066486691" style="align-self: start; margin-top: 0.25rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .46h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.46a16 16 0 006.29 6.29l1.36-1.36a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                Call now
+              </a>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-card-header">
+                <div class="contact-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <h3>Location</h3>
+              </div>
+              <span class="contact-highlight">Main Lobby</span>
+              <address>
+                Saint John Regional Hospital<br>
+                400 University Avenue<br>
+                Saint John, NB, E2L 4L2
+              </address>
+              <p>We are located in the main lobby, directly accessible from the front entrance on University Avenue.</p>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-card-header">
+                <div class="contact-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h3>Shop Hours</h3>
+              </div>
+              <table class="hours-table" aria-label="Shop hours">
+                <tbody>
+                  <tr>
+                    <td>Monday</td>
+                    <td>8:30 AM – 7:00 PM</td>
+                  </tr>
+                  <tr>
+                    <td>Tuesday</td>
+                    <td>8:30 AM – 7:00 PM</td>
+                  </tr>
+                  <tr>
+                    <td>Wednesday</td>
+                    <td>8:30 AM – 7:00 PM</td>
+                  </tr>
+                  <tr>
+                    <td>Thursday</td>
+                    <td>8:30 AM – 7:00 PM</td>
+                  </tr>
+                  <tr>
+                    <td>Friday</td>
+                    <td>8:30 AM – 7:00 PM</td>
+                  </tr>
+                  <tr>
+                    <td>Saturday</td>
+                    <td>Closed</td>
+                  </tr>
+                  <tr>
+                    <td>Sunday</td>
+                    <td>Closed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-card-header">
+                <div class="contact-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <h3>Email</h3>
+              </div>
+              <span class="contact-highlight" style="font-size: 1.15rem;"><a href="mailto:info@brightengroup.ca" style="color: var(--color-teal-800);">info@brightengroup.ca</a></span>
+              <p>For non-urgent inquiries, program information, partnership opportunities, or general questions — email us and we'll respond within 2 business days.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact form -->
+      <section class="section section-alt" id="send-message">
+        <div class="section-grid">
+          <div class="contact-form-card" data-reveal>
+            <span class="eyebrow">Send a Message</span>
+            <h2>We'd love to hear from you.</h2>
+            <p>Whether you have a question about hospital delivery, want to discuss a donation, or just want to say hello — send us a message and we'll get back to you promptly.</p>
+
+            <form class="contact-form" id="contact-form" data-form novalidate>
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="contact-first">First name <span aria-hidden="true" style="color: #c0392b;">*</span></label>
+                  <input id="contact-first" name="first_name" type="text" placeholder="Jane" required autocomplete="given-name">
+                </div>
+                <div class="field-group">
+                  <label for="contact-last">Last name <span aria-hidden="true" style="color: #c0392b;">*</span></label>
+                  <input id="contact-last" name="last_name" type="text" placeholder="Smith" required autocomplete="family-name">
+                </div>
+              </div>
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="contact-email">Email address <span aria-hidden="true" style="color: #c0392b;">*</span></label>
+                  <input id="contact-email" name="email" type="email" placeholder="jane@example.com" required autocomplete="email">
+                </div>
+                <div class="field-group">
+                  <label for="contact-phone">Phone (optional)</label>
+                  <input id="contact-phone" name="phone" type="tel" placeholder="506-555-0100" autocomplete="tel">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="contact-subject">What is your message about? <span aria-hidden="true" style="color: #c0392b;">*</span></label>
+                <select id="contact-subject" name="subject" required>
+                  <option value="" disabled selected>Select a topic…</option>
+                  <option value="delivery">Hospital gift delivery</option>
+                  <option value="shop">Gift shop &amp; products</option>
+                  <option value="volunteer">Volunteering</option>
+                  <option value="donation">Donation or fundraising</option>
+                  <option value="programs">Patient programs</option>
+                  <option value="partnership">Community partnership</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="contact-message">Your message <span aria-hidden="true" style="color: #c0392b;">*</span></label>
+                <textarea id="contact-message" name="message" placeholder="How can we help you today?" rows="5" required></textarea>
+              </div>
+              <div>
+                <button class="button" type="submit" id="contact-submit-btn">Send message</button>
+              </div>
+              <p class="status-message" data-form-status aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hospital delivery info -->
+      <section class="section" id="hospital-delivery-information">
+        <div class="section-grid">
+          <div class="delivery-info-card" data-reveal>
+            <span class="eyebrow">Hospital Delivery</span>
+            <h2>How gift delivery to patients works.</h2>
+            <ol class="delivery-steps">
+              <li class="delivery-step">
+                <span class="step-number">1</span>
+                <div class="step-content">
+                  <strong>Call or visit the shop</strong>
+                  <span>Call us at 506.648.6691 or visit the gift shop in the Main Lobby to browse available items and place your order.</span>
+                </div>
+              </li>
+              <li class="delivery-step">
+                <span class="step-number">2</span>
+                <div class="step-content">
+                  <strong>Provide patient details</strong>
+                  <span>We'll need the patient's name and room number. If you don't know the room, the hospital switchboard can help you find it.</span>
+                </div>
+              </li>
+              <li class="delivery-step">
+                <span class="step-number">3</span>
+                <div class="step-content">
+                  <strong>Include a personal message</strong>
+                  <span>You can include a handwritten card with your order. Let us know what you'd like to say and we'll prepare it for you.</span>
+                </div>
+              </li>
+              <li class="delivery-step">
+                <span class="step-number">4</span>
+                <div class="step-content">
+                  <strong>We deliver to the room</strong>
+                  <span>Our volunteers hand-deliver your gift directly to the patient's room during shop hours, Monday through Friday.</span>
+                </div>
+              </li>
+            </ol>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+              <a class="button" href="tel:5066486691" style="background: var(--color-white); color: var(--color-teal-900);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .46h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.46a16 16 0 006.29 6.29l1.36-1.36a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                Call to order
+              </a>
+              <a class="button" href="../shop/index.html" style="background: rgba(255,255,255,0.15); color: var(--color-white); border: 1px solid rgba(255,255,255,0.3);">Browse shop</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section class="section section-alt" id="faqs">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Frequently Asked Questions</span>
+            <h2>Common questions, answered.</h2>
+          </div>
+
+          <div class="faq-list" data-reveal>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                Can I send a gift to a patient if I don't know their room number?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Yes! Call us at <a href="tel:5066486691">506.648.6691</a> and we can look up the patient with the hospital switchboard. You'll need the patient's full name and ideally their date of birth for verification. Once confirmed, we can process your order.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                What types of gifts can be delivered to patients?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                We offer a wide selection of room-friendly items including comfort baskets, snacks, flowers, toiletries, magazines, and small décor items. Some items may be restricted depending on the patient's ward — our team will advise you when you call.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                How long does delivery to a patient's room take?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Same-day delivery is typically available for orders placed before 4:00 PM. Our volunteers deliver gifts during shop hours, Monday through Friday. We aim to complete deliveries within a few hours of your order.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                Can I pay by credit card over the phone?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Yes, we accept payment by credit card over the phone for delivery orders. You can also pay in person by cash, debit, or credit card when visiting the shop.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                How do I apply to volunteer?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Visit our <a href="../volunteer/index.html#volunteer-application-form">Volunteer page</a> to fill out an application form. Our volunteer coordinator will be in touch within 3–5 business days to discuss available roles and next steps.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                Are your programs available to patients in all wards?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Our Comfort Cart visits Oncology, Surgical, and Dialysis waiting areas. The Dignity Cupboard and Mobility Support programs are available to all patients through hospital social workers. Contact us or speak to your nurse for more information.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                How can I donate to Brighten Group programs?
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                To make a donation, call us at <a href="tel:5066486691">506.648.6691</a> or stop by the gift shop in the Main Lobby. All donations go directly to patient comfort programs.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accessibility -->
+      <section class="section" id="accessibility-information">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Accessibility</span>
+            <h2>An inclusive and welcoming space.</h2>
+            <p>We are committed to making the Brighten Group gift shop and all our programs accessible to every member of our community.</p>
+          </div>
+
+          <div class="accessibility-card" data-reveal>
+            <h3>Gift Shop Accessibility</h3>
+            <p>Our Main Lobby location at Saint John Regional Hospital is fully accessible. The hospital provides:</p>
+            <ul class="accessibility-list">
+              <li>Wheelchair-accessible entrances on all main doors</li>
+              <li>Elevator access to all floors from the lobby</li>
+              <li>Accessible washrooms near the gift shop</li>
+              <li>Accessible parking in the hospital parking structure</li>
+              <li>Patient drop-off zones near the main entrance</li>
+            </ul>
+          </div>
+
+          <div class="accessibility-card" data-reveal>
+            <h3>Phone &amp; Remote Orders</h3>
+            <p>If visiting in person is not possible, we welcome phone orders at <a href="tel:5066486691" style="color: var(--color-teal-800); font-weight: 700;">506.648.6691</a>. Our team is happy to assist with gift selection, payment, and delivery to your loved one's room — all from the comfort of home.</p>
+          </div>
+
+          <div class="accessibility-card" data-reveal>
+            <h3>Website Accessibility</h3>
+            <p>This website is designed with accessibility in mind, using semantic HTML, skip navigation links, proper heading structure, and sufficient colour contrast. If you experience any accessibility barriers, please <a href="mailto:info@brightengroup.ca" style="color: var(--color-teal-800); font-weight: 700;">contact us</a> and we will address them promptly.</p>
+          </div>
+        </div>
+      </section>
+
     </main>
-    <footer class="footer"><div class="footer-grid"><div class="stack"><a class="brand" href="../index.html"><img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo"><span class="brand-text"><strong>Brighten Group</strong><small>Saint John, NB</small></span></a><p>Contact content built to reduce friction and support confidence.</p></div><div><h2>Need Help?</h2><ul class="footer-list"><li><a href="#hospital-delivery-information">Hospital Delivery</a></li><li><a href="#faqs">FAQs</a></li><li><a href="#accessibility-information">Accessibility</a></li></ul></div><div><h2>Explore</h2><ul class="footer-list"><li><a href="../shop/index.html">Shop</a></li><li><a href="../programs/index.html">Programs</a></li><li><a href="../volunteer/index.html">Volunteer</a></li></ul></div><div><h2>Support</h2><ul class="footer-list"><li><a href="../support-us/index.html#donate">Donate</a></li><li><a href="../stories/index.html#media-press">Media &amp; Press</a></li><li><a href="../about/index.html#contact-us">About</a></li></ul></div></div></footer>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="stack">
+          <a class="brand" href="../index.html">
+            <img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo">
+            <span class="brand-text">
+              <strong>Brighten Group</strong>
+              <small>Saint John, NB</small>
+            </span>
+          </a>
+          <p>Hospital gifts, patient comfort programs, volunteer opportunities, and community support connected through one mission-led experience.</p>
+          <div class="footer-social" aria-label="Social media">
+            <a href="https://www.facebook.com/BrightenGroup" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/brightengroup/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.linkedin.com/company/brightengroup" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <h2>Shop</h2>
+          <ul class="footer-list">
+            <li><a href="../shop/index.html#all-gifts">All gifts</a></li>
+            <li><a href="../shop/index.html#hospital-delivery">Hospital delivery</a></li>
+            <li><a href="../shop/index.html#best-sellers">Best sellers</a></li>
+            <li><a href="../shop/index.html#faqs-delivery-information">Delivery FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Get Involved</h2>
+          <ul class="footer-list">
+            <li><a href="../programs/index.html#patient-comfort-programs">Programs</a></li>
+            <li><a href="../volunteer/index.html#volunteer-opportunities">Volunteer</a></li>
+            <li><a href="../stories/index.html#campaigns">Campaigns</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul class="footer-list">
+            <li><a href="../contact/index.html#contact-information">Contact information</a></li>
+            <li><a href="../contact/index.html#hospital-delivery-information">Delivery help</a></li>
+            <li><a href="../contact/index.html#faqs">FAQs</a></li>
+            <li><a href="../contact/index.html#accessibility-information">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Brighten Group. Supporting care connected to Saint John Regional Hospital.</span>
+        <span><a href="../about/index.html#community-impact">Community impact</a></span>
+      </div>
+    </footer>
+
     <script src="../assets/js/navigation.js" defer></script>
     <script src="../assets/js/forms.js" defer></script>
     <script src="../assets/js/main.js" defer></script>
+    <script>
+      // Simple FAQ accordion
+      document.querySelectorAll('.faq-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', !expanded);
+          btn.nextElementSibling.classList.toggle('is-open');
+        });
+      });
+    </script>
   </body>
 </html>

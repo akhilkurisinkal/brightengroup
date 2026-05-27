@@ -3,38 +3,582 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>About Brighten Group | Mission, Leadership, and Community Impact</title>
-    <meta name="description" content="Learn about Brighten Group’s mission, story, history, leadership, board, community impact, and strategic priorities supporting hospital care in Saint John.">
+    <title>About Us | Brighten Group – Hospital Support in Saint John</title>
+    <meta name="description" content="Learn about Brighten Group's 40-year mission supporting Saint John Regional Hospital through volunteer programs, patient comfort initiatives, and community fundraising.">
+    <meta name="keywords" content="about Brighten Group, Saint John hospital auxiliary, hospital volunteer organization, hospital support charity Saint John">
+    <meta name="theme-color" content="#147cb4">
+    <link rel="icon" href="../assets/images/logo/brighten-logo.webp" type="image/webp">
     <link rel="stylesheet" href="../assets/css/variables.css">
     <link rel="stylesheet" href="../assets/css/layout.css">
     <link rel="stylesheet" href="../assets/css/components.css">
     <link rel="stylesheet" href="../assets/css/utilities.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
     <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+      /* ── Page-specific styles ── */
+      .page-hero-about {
+        background:
+          linear-gradient(135deg, rgba(14, 95, 146, 0.88) 0%, rgba(20, 124, 180, 0.72) 50%, rgba(14, 95, 146, 0.55) 100%),
+          linear-gradient(180deg, var(--color-teal-100) 0%, var(--color-sand-100) 100%);
+        padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+        position: relative;
+        overflow: hidden;
+      }
+      .page-hero-about::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url("../assets/images/programs/programs-grid.svg") center / cover no-repeat;
+        opacity: 0.04;
+        pointer-events: none;
+      }
+      .page-hero-about .hero-copy h1 {
+        color: var(--color-white);
+        text-shadow: 0 2px 18px rgba(10, 36, 54, 0.28);
+      }
+      .page-hero-about .hero-copy p {
+        color: rgba(255,255,255,0.9);
+        font-size: clamp(1rem, 2vw, 1.2rem);
+      }
+      .page-hero-about .hero-copy::after {
+        background: linear-gradient(135deg, var(--color-gold-500), var(--color-teal-500));
+      }
+
+      /* ── Section card ── */
+      .content-card {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-lg);
+        padding: clamp(1.75rem, 4vw, 2.75rem);
+        box-shadow: var(--shadow-card);
+      }
+      .content-card + .content-card {
+        margin-top: var(--space-5);
+      }
+
+      /* ── Timeline ── */
+      .timeline {
+        display: grid;
+        gap: 0;
+        position: relative;
+      }
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 1.35rem;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, var(--color-teal-700), var(--color-teal-100));
+      }
+      .timeline-item {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.25rem;
+        padding-bottom: 2rem;
+        position: relative;
+      }
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+      .timeline-dot {
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--color-teal-700), var(--color-teal-900));
+        color: var(--color-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 0.78rem;
+        letter-spacing: -0.01em;
+        box-shadow: 0 4px 12px rgba(14, 95, 146, 0.25);
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+      }
+      .timeline-content {
+        padding-top: 0.4rem;
+      }
+      .timeline-content strong {
+        display: block;
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--color-ink-900);
+        margin-bottom: 0.25rem;
+      }
+      .timeline-content p {
+        margin: 0;
+        font-size: 0.93rem;
+        line-height: 1.55;
+        color: var(--color-ink-700);
+      }
+
+      /* ── Value cards ── */
+      .values-grid {
+        display: grid;
+        gap: var(--space-4);
+      }
+      .value-card {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-lg);
+        padding: 1.75rem;
+        display: grid;
+        gap: 0.75rem;
+        box-shadow: var(--shadow-card);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .value-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--color-teal-700), var(--color-teal-900));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .value-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(14, 55, 90, 0.08);
+      }
+      .value-card:hover::before { opacity: 1; }
+      .value-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        background: rgba(14, 95, 146, 0.07);
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-teal-900);
+      }
+      .value-icon svg { width: 1.3rem; height: 1.3rem; }
+      .value-card h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--color-ink-900);
+        letter-spacing: -0.01em;
+      }
+      .value-card p {
+        margin: 0;
+        font-size: 0.93rem;
+        line-height: 1.55;
+        color: var(--color-ink-700);
+      }
+
+      /* ── Leadership cards ── */
+      .leadership-grid {
+        display: grid;
+        gap: var(--space-4);
+      }
+      .leader-card {
+        background: var(--color-white);
+        border: 1px solid rgba(208, 231, 244, 0.8);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem 1.75rem;
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        box-shadow: var(--shadow-card);
+        transition: transform 0.3s ease, border-color 0.3s ease;
+      }
+      .leader-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(30, 159, 214, 0.4);
+      }
+      .leader-avatar {
+        width: 3.25rem;
+        height: 3.25rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--color-teal-700), var(--color-teal-900));
+        color: var(--color-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 0.95rem;
+        flex-shrink: 0;
+        letter-spacing: -0.02em;
+      }
+      .leader-info { display: grid; gap: 0.15rem; }
+      .leader-name {
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--color-ink-900);
+        letter-spacing: -0.01em;
+      }
+      .leader-role {
+        font-size: 0.85rem;
+        color: var(--color-ink-500);
+        font-weight: 600;
+      }
+
+      /* ── CTA band ── */
+      .about-cta {
+        background: linear-gradient(135deg, var(--color-teal-900) 0%, var(--color-teal-800) 100%);
+        border-radius: var(--radius-xl);
+        padding: clamp(2rem, 5vw, 3.5rem);
+        color: var(--color-white);
+        text-align: center;
+        box-shadow: var(--shadow-soft);
+      }
+      .about-cta h2 {
+        margin: 0 0 0.75rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 4vw, 2.3rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .about-cta p {
+        margin: 0 0 1.75rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: rgba(255,255,255,0.88);
+        max-width: 46ch;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 1.75rem;
+      }
+      .about-cta .button {
+        background: var(--color-white);
+        color: var(--color-teal-900);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      }
+      .about-cta .button-secondary {
+        background: rgba(255,255,255,0.15);
+        color: var(--color-white);
+        border: 1px solid rgba(255,255,255,0.3);
+      }
+
+      @media (min-width: 640px) {
+        .values-grid { grid-template-columns: repeat(2, 1fr); }
+        .leadership-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (min-width: 960px) {
+        .values-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
+
     <header class="site-header" data-header>
-      <div class="announcement-bar"><div class="announcement-inner"><strong>Trust is part of the design.</strong><span>The about section gives supporters confidence through mission clarity, governance visibility, and local relevance.</span></div></div>
-      <div class="nav-inner"><a class="brand" href="../index.html"><img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo"><span class="brand-text"><strong>Brighten Group</strong><small>About</small></span></a><nav class="desktop-nav" aria-label="Primary"><ul class="nav-list"><li><a class="nav-link" href="../shop/index.html">Shop</a></li><li><a class="nav-link" href="../programs/index.html">Programs</a></li><li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li><li><a class="nav-link" href="../about/index.html">About</a></li><li><a class="nav-link" href="../stories/index.html">Stories</a></li><li><a class="nav-link" href="../support-us/index.html">Support</a></li><li><a class="nav-link" href="../contact/index.html">Contact</a></li></ul></nav><div class="nav-actions"><a class="button-secondary" href="../contact/index.html#contact-information">Contact us</a><button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle><span aria-hidden="true"></span></button></div></div>
-      <div class="site-shell mobile-panel" id="mobile-menu" data-mobile-panel><nav aria-label="Mobile"><ul class="nav-list"><li><a class="nav-link" href="../shop/index.html">Shop</a></li><li><a class="nav-link" href="../programs/index.html">Programs</a></li><li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li><li><a class="nav-link" href="../about/index.html">About</a></li><li><a class="nav-link" href="../stories/index.html">Stories</a></li><li><a class="nav-link" href="../support-us/index.html">Support</a></li><li><a class="nav-link" href="../contact/index.html">Contact</a></li></ul></nav></div>
+      <div class="announcement-bar">
+        <div class="announcement-inner">
+          <strong>Hospital delivery for Saint John Regional Hospital patients.</strong>
+        </div>
+      </div>
+      <div class="nav-inner">
+        <a class="brand" href="../index.html" aria-label="Brighten Group home">
+          <img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo">
+          <span class="brand-text">
+            <strong>Brighten Group</strong>
+            <small>Hospital support in Saint John</small>
+          </span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../shop/index.html">Shop</a></li>
+            <li><a class="nav-link" href="../programs/index.html">Programs</a></li>
+            <li><a class="nav-link" href="../volunteer/index.html">Volunteer</a></li>
+            <li><a class="nav-link" href="../about/index.html" aria-current="page">About</a></li>
+            <li><a class="nav-link" href="../stories/index.html">Stories</a></li>
+            <li><a class="nav-link" href="../contact/index.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a class="button" href="../shop/index.html#all-gifts">Shop gifts</a>
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-panel" id="mobile-menu" data-mobile-panel>
+        <nav aria-label="Mobile">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../shop/index.html">Shop gifts and delivery</a></li>
+            <li><a class="nav-link" href="../programs/index.html">Programs and applications</a></li>
+            <li><a class="nav-link" href="../volunteer/index.html">Volunteer opportunities</a></li>
+            <li><a class="nav-link" href="../about/index.html">About Brighten Group</a></li>
+            <li><a class="nav-link" href="../stories/index.html">Stories and updates</a></li>
+            <li><a class="nav-link" href="../contact/index.html">Contact and FAQs</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
+
     <main id="main">
-      <section class="page-hero"><div class="section-grid"><span class="eyebrow">About</span><h1>A compassionate support organization with a clear public-facing identity.</h1><p class="max-copy">This section is structured to balance warmth and governance, making it easier for donors, volunteers, and community members to understand who Brighten Group is and why its work matters.</p></div></section>
-      <section class="section section-alt"><div class="page-grid"><aside class="sidebar"><div class="sidebar-card sticky-nav"><h2>About sections</h2><ul class="subnav-list"><li><a href="#our-mission">Our Mission</a></li><li><a href="#our-story">Our Story</a></li><li><a href="#history-legacy">History &amp; Legacy</a></li><li><a href="#leadership-team">Leadership Team</a></li><li><a href="#board-members">Board Members</a></li><li><a href="#community-impact">Community Impact</a></li><li><a href="#annual-reports">Annual Reports</a></li><li><a href="#strategic-priorities">Strategic Priorities</a></li><li><a href="#careers">Careers</a></li><li><a href="#contact-us">Contact Us</a></li></ul></div></aside><div class="stack">
-        <section id="our-mission" class="section-anchor" data-reveal><div class="highlight-panel"><span class="eyebrow">Our Mission</span><h2>To brighten care experiences through comfort, connection, and community action.</h2><p>The site language reinforces mission at every turn so shopping, volunteering, and donating never feel disconnected from impact.</p></div></section>
-        <section id="our-story" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>Our Story</h2><p>A narrative space for how Brighten Group grew around the needs of patients, families, staff, and the Saint John community.</p></div></div></section>
-        <section id="history-legacy" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>History &amp; Legacy</h2><p>Legacy content can honor the organization’s roots while presenting a more modern, future-ready digital identity.</p></div></div></section>
-        <section id="leadership-team" class="section-anchor" data-reveal><div class="grid-3"><article class="impact-card"><h2>Leadership Team</h2><p>Profile cards can include short bios, responsibilities, and community ties.</p></article><article class="impact-card"><h2>Board Members</h2><p>Governance visibility helps increase donor confidence and public trust.</p></article><article class="impact-card"><h2>Careers</h2><p>A clean place to publish staff opportunities and future roles.</p></article></div></section>
-        <section id="board-members" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>Board Members</h2><p>Designed for simple future expansion into named listings and governance documents.</p></div></div></section>
-        <section id="community-impact" class="section-anchor" data-reveal><div class="metrics-grid"><article class="impact-card"><strong class="stat-value">Community</strong><h2>Impact stories</h2><p>Use this area to connect real outcomes with support, volunteering, and giving.</p></article><article class="impact-card"><strong class="stat-value">Transparent</strong><h2>Reporting</h2><p>Pair annual reports and program summaries to strengthen accountability.</p></article></div></section>
-        <section id="annual-reports" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>Annual Reports</h2><p>An SEO-friendly and accessible place for downloadable reports, summaries, and financial highlights.</p></div></div></section>
-        <section id="strategic-priorities" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>Strategic Priorities</h2><p>Clarify what the organization is growing, protecting, and improving over the next several years.</p></div></div></section>
-        <section id="careers" class="section-anchor" data-reveal><div class="card"><div class="card-body"><h2>Careers</h2><p>Supports future hiring without changing the core site structure.</p></div></div></section>
-        <section id="contact-us" class="section-anchor" data-reveal><div class="cta-card"><span class="eyebrow">Contact Us</span><h2>Questions about programs, gifts, or partnerships?</h2><p>Guide visitors directly into the contact section with a strong continuity between mission and action.</p><a class="button" href="../contact/index.html#inquiry-form">Go to contact form</a></div></section>
-      </div></div></section>
+
+      <!-- Page Hero -->
+      <section class="page-hero-about">
+        <div class="hero-grid">
+          <div class="hero-copy stack" data-reveal>
+            <span class="eyebrow" style="color: rgba(255,255,255,0.75);">About Brighten Group</span>
+            <h1>Four decades of compassionate care.</h1>
+            <p>Since 1982, Brighten Group has been a warm, consistent presence at Saint John Regional Hospital — supporting patients, families, and staff through volunteer energy and community generosity.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission -->
+      <section class="section" id="our-mission">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Our Mission</span>
+            <h2>Making every hospital day more human.</h2>
+            <p>We believe that a hospital stay doesn't have to feel cold or isolating. Through thoughtful programs, warm volunteers, and community-powered giving, Brighten Group creates moments of comfort and connection at Saint John Regional Hospital.</p>
+          </div>
+
+          <div class="impact-metric-bar" data-reveal>
+            <div class="metric-item">
+              <span class="metric-value">40+ Years</span>
+              <span class="metric-label">Of dedicated service since 1982</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">20,000+</span>
+              <span class="metric-label">Volunteer hours contributed annually</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">10,000+</span>
+              <span class="metric-label">Patients and families brightened each year</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Story / Timeline -->
+      <section class="section section-alt" id="our-story">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Our Story</span>
+            <h2>Rooted in Saint John since 1982.</h2>
+            <p>What began as a small auxiliary group has grown into a multi-program organization touching thousands of lives each year.</p>
+          </div>
+
+          <div class="content-card" data-reveal>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot">1982</div>
+                <div class="timeline-content">
+                  <strong>Doors Open</strong>
+                  <p>Brighten Group (then known as the Hospital Auxiliary) opens the gift shop in the main lobby of Saint John Regional Hospital, staffed entirely by community volunteers.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">1990s</div>
+                <div class="timeline-content">
+                  <strong>Comfort Programs Launched</strong>
+                  <p>The Comfort Cart and Dignity Cupboard programs are introduced, bringing hot beverages, snacks, and emergency clothing to patients who need it most.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">2000s</div>
+                <div class="timeline-content">
+                  <strong>Community Expansion</strong>
+                  <p>Active Living programming begins, funding patient outings, music therapy, and arts and crafts. Knitting volunteers begin producing thousands of handmade comfort items annually.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">2010s</div>
+                <div class="timeline-content">
+                  <strong>Mobility Support Added</strong>
+                  <p>Bus tokens and taxi vouchers are added to help patients attend medical appointments, removing a critical barrier to care access.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">Today</div>
+                <div class="timeline-content">
+                  <strong>Growing Stronger</strong>
+                  <p>With an expanded shop offering local products and uniforms, six active programs, and a growing volunteer community, Brighten Group continues to invest every dollar back into patient care.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Values -->
+      <section class="section" id="our-values">
+        <div class="section-grid">
+          <div class="section-heading center" data-reveal>
+            <span class="eyebrow">Our Values</span>
+            <h2>What guides everything we do.</h2>
+            <p>From the shop floor to the bedside, our work is anchored in a few simple but powerful principles.</p>
+          </div>
+          <div class="values-grid">
+            <div class="value-card" data-reveal>
+              <div class="value-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <h3>Compassion First</h3>
+              <p>Every decision we make starts by asking how it serves the patient. Compassion isn't a program — it's how we operate every day.</p>
+            </div>
+            <div class="value-card" data-reveal>
+              <div class="value-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="21" r="1"/><circle cx="9" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </div>
+              <h3>Community-Powered</h3>
+              <p>Our strength comes from Saint John. Volunteers, donors, shoppers, and partners are the engine behind everything we accomplish.</p>
+            </div>
+            <div class="value-card" data-reveal>
+              <div class="value-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3>Transparent Giving</h3>
+              <p>Every dollar raised through our shop and fundraising goes directly to patient comfort programs — no administrative bloat, no hidden costs.</p>
+            </div>
+            <div class="value-card" data-reveal>
+              <div class="value-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              </div>
+              <h3>Dignity for All</h3>
+              <p>No patient should face a hospital stay without basic necessities. Our Dignity Cupboard ensures no one is left without clothing or transportation.</p>
+            </div>
+            <div class="value-card" data-reveal>
+              <div class="value-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>Volunteer Excellence</h3>
+              <p>Our volunteers are the heart of Brighten Group. We invest in their experience to ensure they feel supported, valued, and proud of their contribution.</p>
+            </div>
+            <div class="value-card" data-reveal>
+              <div class="value-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <h3>Local Pride</h3>
+              <p>We actively source from and celebrate Saint John businesses, restaurants, and makers — strengthening our community while serving the hospital.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leadership -->
+      <section class="section section-alt" id="community-impact">
+        <div class="section-grid">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Our Leadership</span>
+            <h2>Guided by dedicated community members.</h2>
+            <p>Brighten Group is governed by a volunteer board of directors who bring professional expertise and deep community ties to our mission.</p>
+          </div>
+          <div class="leadership-grid" data-reveal>
+            <div class="leader-card">
+              <div class="leader-avatar">ET</div>
+              <div class="leader-info">
+                <span class="leader-name">Emma Thompson</span>
+                <span class="leader-role">President &amp; Executive Director</span>
+              </div>
+            </div>
+            <div class="leader-card">
+              <div class="leader-avatar">MR</div>
+              <div class="leader-info">
+                <span class="leader-name">Margaret Reynolds</span>
+                <span class="leader-role">Vice President, Programs</span>
+              </div>
+            </div>
+            <div class="leader-card">
+              <div class="leader-avatar">JC</div>
+              <div class="leader-info">
+                <span class="leader-name">James Collier</span>
+                <span class="leader-role">Treasurer</span>
+              </div>
+            </div>
+            <div class="leader-card">
+              <div class="leader-avatar">AL</div>
+              <div class="leader-info">
+                <span class="leader-name">Anne LeBlanc</span>
+                <span class="leader-role">Secretary</span>
+              </div>
+            </div>
+            <div class="leader-card">
+              <div class="leader-avatar">SM</div>
+              <div class="leader-info">
+                <span class="leader-name">Sandra Mitchell</span>
+                <span class="leader-role">Director, Volunteer Services</span>
+              </div>
+            </div>
+            <div class="leader-card">
+              <div class="leader-avatar">PD</div>
+              <div class="leader-info">
+                <span class="leader-name">Paul Doucette</span>
+                <span class="leader-role">Director, Community Relations</span>
+              </div>
+            </div>
+          </div>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--color-ink-500);" data-reveal>Interested in joining our board? <a href="../contact/index.html" style="color: var(--color-teal-800); font-weight: 700;">Contact us</a> to learn about future opportunities.</p>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section">
+        <div class="section-grid">
+          <div class="about-cta" data-reveal>
+            <h2>Get involved with Brighten Group.</h2>
+            <p>Whether you want to shop for a loved one, volunteer your time, or make a financial contribution — there's a place for you in our community.</p>
+            <div class="button-row" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: 0;">
+              <a class="button" href="../volunteer/index.html#volunteer-application-form">Volunteer with us</a>
+              <a class="button-secondary" href="../contact/index.html">Get in touch</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
-    <footer class="footer"><div class="footer-grid"><div class="stack"><a class="brand" href="../index.html"><img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo"><span class="brand-text"><strong>Brighten Group</strong><small>Saint John, NB</small></span></a><p>Trust-building content that supports giving, volunteering, and public confidence.</p></div><div><h2>About</h2><ul class="footer-list"><li><a href="#our-story">Our Story</a></li><li><a href="#community-impact">Community Impact</a></li><li><a href="#annual-reports">Annual Reports</a></li></ul></div><div><h2>Engage</h2><ul class="footer-list"><li><a href="../support-us/index.html#corporate-partnerships">Corporate Partnerships</a></li><li><a href="../volunteer/index.html#board-opportunities">Board Opportunities</a></li><li><a href="../stories/index.html#media-press">Media &amp; Press</a></li></ul></div><div><h2>Contact</h2><ul class="footer-list"><li><a href="../contact/index.html#contact-information">Contact Information</a></li><li><a href="../contact/index.html#inquiry-form">Inquiry Form</a></li><li><a href="../contact/index.html#accessibility-information">Accessibility</a></li></ul></div></div></footer>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="stack">
+          <a class="brand" href="../index.html">
+            <img src="../assets/images/logo/brighten-logo.webp" alt="Brighten Group logo">
+            <span class="brand-text">
+              <strong>Brighten Group</strong>
+              <small>Saint John, NB</small>
+            </span>
+          </a>
+          <p>Hospital gifts, patient comfort programs, volunteer opportunities, and community support connected through one mission-led experience.</p>
+          <div class="footer-social" aria-label="Social media">
+            <a href="https://www.facebook.com/BrightenGroup" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/brightengroup/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.linkedin.com/company/brightengroup" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <h2>Shop</h2>
+          <ul class="footer-list">
+            <li><a href="../shop/index.html#all-gifts">All gifts</a></li>
+            <li><a href="../shop/index.html#hospital-delivery">Hospital delivery</a></li>
+            <li><a href="../shop/index.html#best-sellers">Best sellers</a></li>
+            <li><a href="../shop/index.html#faqs-delivery-information">Delivery FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Get Involved</h2>
+          <ul class="footer-list">
+            <li><a href="../programs/index.html#patient-comfort-programs">Programs</a></li>
+            <li><a href="../volunteer/index.html#volunteer-opportunities">Volunteer</a></li>
+            <li><a href="../stories/index.html#campaigns">Campaigns</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul class="footer-list">
+            <li><a href="../contact/index.html#contact-information">Contact information</a></li>
+            <li><a href="../contact/index.html#hospital-delivery-information">Delivery help</a></li>
+            <li><a href="../contact/index.html#faqs">FAQs</a></li>
+            <li><a href="../contact/index.html#accessibility-information">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Brighten Group. Supporting care connected to Saint John Regional Hospital.</span>
+        <span><a href="../about/index.html#community-impact">Community impact</a></span>
+      </div>
+    </footer>
+
     <script src="../assets/js/navigation.js" defer></script>
     <script src="../assets/js/main.js" defer></script>
   </body>

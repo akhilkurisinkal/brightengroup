@@ -851,6 +851,25 @@ a:focus-visible {
   color: rgba(255, 255, 255, 0.76);
 }
 
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
 .section-anchor {
   scroll-margin-top: 8rem;
 }
