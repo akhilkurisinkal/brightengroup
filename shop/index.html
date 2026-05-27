@@ -39,6 +39,8 @@
         position: absolute;
         inset: 0;
         z-index: 0;
+        background-size: cover;
+        background-position: center;
       }
       .slide-content {
         position: relative;
@@ -163,7 +165,13 @@
         justify-content: center;
         color: var(--color-teal-700);
       }
-      .collection-image svg { width: 3rem; height: 3rem; opacity: 0.5; }
+      .collection-image img,
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
       .collection-info {
         padding: 1.5rem;
         display: flex;
@@ -213,7 +221,6 @@
         justify-content: center;
         position: relative;
       }
-      .product-image svg { width: 2rem; height: 2rem; color: var(--color-teal-500); opacity: 0.5; }
       .product-badge {
         position: absolute;
         top: 0.75rem;
@@ -226,6 +233,7 @@
         letter-spacing: 0.05em;
         padding: 0.2rem 0.5rem;
         border-radius: 4px;
+        z-index: 1;
       }
       .product-info {
         padding: 1rem;
@@ -426,7 +434,7 @@
           
           <!-- Slide 1 -->
           <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-            <div class="slide-bg" style="background: linear-gradient(135deg, rgba(14, 95, 146, 0.75) 0%, rgba(30, 159, 214, 0.5) 100%), linear-gradient(180deg, var(--color-teal-800) 0%, var(--color-teal-900) 100%);"></div>
+            <div class="slide-bg" style="background-image: linear-gradient(135deg, rgba(14, 95, 146, 0.78) 0%, rgba(30, 159, 214, 0.48) 100%), url('../assets/images/shop/generated/shop-hero-gifts.jpg');"></div>
             <div class="slide-content">
               <span class="eyebrow">Gift Shop</span>
               <h2>Hospital gifts delivered right to the room.</h2>
@@ -437,7 +445,7 @@
 
           <!-- Slide 2 -->
           <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-            <div class="slide-bg" style="background: linear-gradient(135deg, rgba(47, 124, 88, 0.75) 0%, rgba(14, 95, 146, 0.65) 100%), linear-gradient(180deg, var(--color-teal-900) 0%, #1f4863 100%);"></div>
+            <div class="slide-bg" style="background-image: linear-gradient(135deg, rgba(47, 124, 88, 0.78) 0%, rgba(14, 95, 146, 0.62) 100%), url('../assets/images/shop/generated/shop-hero-baskets.jpg');"></div>
             <div class="slide-content">
               <span class="eyebrow">Comfort Baskets</span>
               <h2>Curated bundles for rest and recovery.</h2>
@@ -448,7 +456,7 @@
 
           <!-- Slide 3 -->
           <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-            <div class="slide-bg" style="background: linear-gradient(135deg, rgba(255, 180, 0, 0.6) 0%, rgba(227, 234, 102, 0.3) 100%), linear-gradient(180deg, var(--color-teal-900) 0%, #153c54 100%);"></div>
+            <div class="slide-bg" style="background-image: linear-gradient(135deg, rgba(14, 95, 146, 0.72) 0%, rgba(21, 60, 84, 0.62) 100%), url('../assets/images/shop/generated/shop-hero-uniforms.jpg');"></div>
             <div class="slide-content">
               <span class="eyebrow">Staff Uniforms</span>
               <h2>Dependable workwear for healthcare staff.</h2>
@@ -484,7 +492,7 @@
           <div class="collection-grid" data-reveal>
             <div class="collection-card">
               <div class="collection-image">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <img src="../assets/images/shop/generated/comfort-baskets.jpg" alt="A curated comfort basket with treats and recovery gifts" loading="lazy">
               </div>
               <div class="collection-info">
                 <h3>Comfort Baskets</h3>
@@ -495,7 +503,7 @@
             
             <div class="collection-card">
               <div class="collection-image">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5"/><path d="M8 9h8"/><path d="M8 13h8"/></svg>
+                <img src="../assets/images/shop/generated/snacks-essentials.jpg" alt="A gift box filled with snacks and sweet treats" loading="lazy">
               </div>
               <div class="collection-info">
                 <h3>Snacks & Essentials</h3>
@@ -506,7 +514,7 @@
 
             <div class="collection-card">
               <div class="collection-image">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H5v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10h1.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+                <img src="../assets/images/shop/generated/staff-uniforms.jpg" alt="Healthcare staff uniform and stethoscope details" loading="lazy">
               </div>
               <div class="collection-info">
                 <h3>Staff Uniforms</h3>
@@ -517,7 +525,7 @@
 
             <div class="collection-card">
               <div class="collection-image">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                <img src="../assets/images/shop/generated/seasonal-gifts.jpg" alt="A candle and seasonal gift arrangement on soft fabric" loading="lazy">
               </div>
               <div class="collection-info">
                 <h3>Seasonal Gifts</h3>
@@ -543,7 +551,7 @@
             <div class="product-card">
               <div class="product-image">
                 <span class="product-badge">Best Seller</span>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <img src="../assets/images/shop/generated/product-recovery-basket.jpg" alt="Rest and recovery comfort basket with assorted gift items" loading="lazy">
               </div>
               <div class="product-info">
                 <span class="product-vendor">Brighten Group</span>
@@ -557,7 +565,7 @@
 
             <div class="product-card">
               <div class="product-image">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <img src="../assets/images/shop/generated/product-snack-bundle.jpg" alt="Thinking of you snack bundle with sweets and baked goods" loading="lazy">
               </div>
               <div class="product-info">
                 <span class="product-vendor">Brighten Group</span>
@@ -571,7 +579,7 @@
 
             <div class="product-card">
               <div class="product-image">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <img src="../assets/images/shop/generated/product-candle.jpg" alt="Unscented soy candle in a simple glass container" loading="lazy">
               </div>
               <div class="product-info">
                 <span class="product-vendor">Local Maker</span>
@@ -586,7 +594,7 @@
             <div class="product-card">
               <div class="product-image">
                 <span class="product-badge">Staff Pick</span>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <img src="../assets/images/shop/generated/product-scrub-top.jpg" alt="Healthcare scrub top and stethoscope close up" loading="lazy">
               </div>
               <div class="product-info">
                 <span class="product-vendor">Medical Supply</span>
